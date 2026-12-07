@@ -32,8 +32,8 @@ export const projects = [
         category: "AI Commercial / Footwear Advertising",
         year: "2025",
         badge: "Self-initiated concept",
-        thumb: "https://static.prod-images.emergentagent.com/jobs/3ba630d0-eb76-4848-9c61-357f6e46c00f/images/08554aa128d4e36dc22f4d635d1d2feaa24e31c4252ce55d161687d73a5deb8c.jpeg",
-        hero: "https://static.prod-images.emergentagent.com/jobs/3ba630d0-eb76-4848-9c61-357f6e46c00f/images/08554aa128d4e36dc22f4d635d1d2feaa24e31c4252ce55d161687d73a5deb8c.jpeg",
+        thumb: "https://customer-assets-agu9un31.emergentagent.net/job_sameep-creative--6mekvs3a/artifacts/2ecea14a905394e7_Create%20It_%20Urban%20Athlete%20in%20the%20Rain.png",
+        hero: "https://customer-assets-agu9un31.emergentagent.net/job_sameep-creative--6mekvs3a/artifacts/2ecea14a905394e7_Create%20It_%20Urban%20Athlete%20in%20the%20Rain.png",
         gallery: [
             "https://images.unsplash.com/photo-1789520482092-bf7a66ef8281?crop=entropy&cs=srgb&fm=jpg&q=85&w=1400",
             "https://images.unsplash.com/photo-1789521123698-0fc6ee46ebc8?crop=entropy&cs=srgb&fm=jpg&q=85&w=1400",
@@ -73,7 +73,7 @@ export const projects = [
         video: {
             kind: "file",
             src: "https://customer-assets-agu9un31.emergentagent.net/job_sameep-creative--6mekvs3a/artifacts/e7cdb4134542ade8_VID_20260824_042015_585_bsl.mp4",
-            poster: null,
+            poster: "https://customer-assets-agu9un31.emergentagent.net/job_sameep-creative--6mekvs3a/artifacts/2ecea14a905394e7_Create%20It_%20Urban%20Athlete%20in%20the%20Rain.png",
         },
     },
     {
@@ -363,7 +363,7 @@ export const projects = [
         category: "Client Project / Coaching Institute Advertisement",
         year: "2025",
         badge: "Client project",
-        thumb: null,
+        thumb: "https://customer-assets-agu9un31.emergentagent.net/job_sameep-creative--6mekvs3a/artifacts/a425b4e970b758da_PK%20Tax%20Classes_%20Exam%20Readiness%20Classroom.png",
         hero: null,
         gallery: [],
         cardDescription: "A promotional advertisement created for PK Tax Classes, a coaching institute, introducing its programmes to prospective students (Hindi-language).",
@@ -398,8 +398,8 @@ export const projects = [
         ],
         video: {
             kind: "file",
-            src: "https://customer-assets-agu9un31.emergentagent.net/job_sameep-creative--6mekvs3a/artifacts/033b7f91831be910_VID_20260821_024105_381_bsl.mp4",
-            poster: null,
+            src: "videos/pk-tax-classes.mp4",
+            poster: "https://customer-assets-agu9un31.emergentagent.net/job_sameep-creative--6mekvs3a/artifacts/a425b4e970b758da_PK%20Tax%20Classes_%20Exam%20Readiness%20Classroom.png",
         },
     },
     {
@@ -457,7 +457,7 @@ export const projects = [
         category: "Personal Branding / Introduction Film",
         year: "2025",
         badge: "Personal project",
-        thumb: null,
+        thumb: "https://customer-assets-agu9un31.emergentagent.net/job_sameep-creative--6mekvs3a/artifacts/e31801e80ab72f10_Neon%20AI%20Video%20Studio%20Banner.png",
         hero: null,
         gallery: [],
         cardDescription: "A personal introduction film for my own brand — who I am, how I work and the creative practice behind SAMEEP STUDIO.",
@@ -493,7 +493,7 @@ export const projects = [
         video: {
             kind: "file",
             src: "https://customer-assets-agu9un31.emergentagent.net/job_sameep-creative--6mekvs3a/artifacts/5027b165d02e778b_lv_0_20261003215648.mp4",
-            poster: null,
+            poster: "https://customer-assets-agu9un31.emergentagent.net/job_sameep-creative--6mekvs3a/artifacts/e31801e80ab72f10_Neon%20AI%20Video%20Studio%20Banner.png",
         },
     },
 

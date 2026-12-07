@@ -35,14 +35,14 @@ const PlayOverlay = ({ onClick }) => (
     </button>
 );
 
-export default function VideoPlayer({ video, title, aspect = "aspect-video", note }) {
+export default function VideoPlayer({ video, title, aspect = "aspect-video", heroPoster, note }) {
     const [playing, setPlaying] = useState(false);
     const [vertical, setVertical] = useState(false);
 
     if (!video || !video.src) return <VideoPlaceholder title={title} note={note} aspect={aspect} />;
 
     const onMeta = (e) => setVertical(e.currentTarget.videoHeight > e.currentTarget.videoWidth);
-    const frameClass = vertical ? "aspect-[9/16] max-w-[440px] mx-auto" : aspect;
+    const frameClass = vertical ? "aspect-[9/16] max-w-[420px] mx-auto" : aspect;
 
     if (video.kind === "embed") {
         if (playing) {
@@ -93,15 +93,38 @@ export default function VideoPlayer({ video, title, aspect = "aspect-video", not
     }
     return (
         <div data-testid="video-preview" className={`${frameClass} relative border border-line bg-surface overflow-hidden`}>
-            <video
-                key="preview"
-                src={`${fileSrc}#t=0.1`}
-                preload="metadata"
-                muted
-                playsInline
-                onLoadedMetadata={onMeta}
-                className="w-full h-full object-cover"
-            />
+            {vertical ? (
+                <>
+                    <video
+                        src={fileSrc}
+                        preload="metadata"
+                        muted
+                        playsInline
+                        className="absolute inset-0 w-full h-full object-cover scale-125 blur-xl opacity-40"
+                        aria-hidden="true"
+                    />
+                    <video
+                        key="preview"
+                        src={`${fileSrc}#t=0.1`}
+                        preload="metadata"
+                        muted
+                        playsInline
+                        onLoadedMetadata={onMeta}
+                        className="relative w-full h-full object-contain"
+                    />
+                </>
+            ) : (
+                <video
+                    key="preview"
+                    src={`${fileSrc}#t=0.1`}
+                    preload="metadata"
+                    muted
+                    playsInline
+                    poster={heroPoster || undefined}
+                    onLoadedMetadata={onMeta}
+                    className="w-full h-full object-cover"
+                />
+            )}
             <PlayOverlay onClick={() => setPlaying(true)} />
         </div>
     );

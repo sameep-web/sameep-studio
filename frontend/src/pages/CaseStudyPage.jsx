@@ -92,6 +92,7 @@ export default function CaseStudyPage() {
                             video={p.video}
                             title={p.title}
                             aspect="aspect-[16/10] md:aspect-[21/9]"
+                            heroPoster={p.hero}
                             note="Add a poster image (video.poster) in src/data/projects.js so this film shows a preview thumbnail."
                         />
                     </Reveal>

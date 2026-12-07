@@ -23,31 +23,42 @@ const CardPlaceholder = () => (
     </div>
 );
 
-const VideoPreview = ({ src }) => {
+const VideoPreview = ({ src, isPoster = false }) => {
     const ref = useRef(null);
     const reduce = useReducedMotion();
     return (
-        <video
-            ref={ref}
-            src={`${src}#t=0.1`}
-            preload="metadata"
-            muted
-            loop
-            playsInline
-            onMouseEnter={() => {
-                if (!reduce) ref.current?.play?.().catch(() => {});
-            }}
-            onMouseLeave={() => {
-                const v = ref.current;
-                if (v) {
-                    v.pause();
-                    try {
-                        v.currentTime = 0;
-                    } catch (e) {}
-                }
-            }}
-            className="w-full h-full object-cover"
-        />
+        <div className="relative w-full h-full">
+            {/* blurred fill so vertical (9:16) videos fit the 16:9 card with no crop or distortion */}
+            <video
+                src={`${src}#t=0.1`}
+                preload="metadata"
+                muted
+                playsInline
+                aria-hidden="true"
+                className="absolute inset-0 w-full h-full object-cover scale-[1.3] blur-xl opacity-60"
+            />
+            <video
+                ref={ref}
+                src={`${src}#t=0.1`}
+                preload="metadata"
+                muted
+                loop
+                playsInline
+                onMouseEnter={() => {
+                    if (!reduce) ref.current?.play?.().catch(() => {});
+                }}
+                onMouseLeave={() => {
+                    const v = ref.current;
+                    if (v) {
+                        v.pause();
+                        try {
+                            v.currentTime = 0;
+                        } catch (e) {}
+                    }
+                }}
+                className={`absolute inset-0 w-full h-full ${isPoster ? "object-cover" : "object-contain"}`}
+            />
+        </div>
     );
 };
 
@@ -94,7 +105,7 @@ export default function SelectedWork() {
                     <p className="flex items-start gap-3 mb-14 md:mb-20 max-w-2xl font-mono text-[10px] md:text-[11px] uppercase tracking-[0.16em] leading-relaxed text-ash border border-line bg-coal/60 px-5 py-4">
                         <span className="size-1.5 rounded-full bg-ember shrink-0 mt-1 animate-pulse-dot" />
                         Client & company projects are real productions. AI UGC films use AI-generated personas and voices —
-                        not genuine customer testimonials. Tiles marked "video placeholder" are awaiting final media upload.
+                        not genuine customer testimonials. Hover any card to preview the film; open a project to play it.
                     </p>
                 </Reveal>
 
@@ -102,7 +113,7 @@ export default function SelectedWork() {
                     <AnimatePresence mode="popLayout">
                         {visible.map((p, i) => {
                             const L = PATTERN[i % PATTERN.length];
-                            const media = p.thumb ? "img" : p.video?.src ? "video" : "placeholder";
+                            const media = p.thumb || p.video?.src ? "thumb" : "placeholder";
                             return (
                                 <motion.div
                                     key={p.slug}
@@ -121,17 +132,23 @@ export default function SelectedWork() {
                                         aria-label={`View case study: ${p.title}`}
                                     >
                                         <div className={`relative overflow-hidden border border-line bg-surface group-hover:border-linebright transition-colors duration-500 ${L.aspect}`}>
-                                            {media === "img" && (
-                                                <img
-                                                    src={p.thumb}
-                                                    alt={`${p.title} — ${p.category}`}
-                                                    loading="lazy"
-                                                    className="w-full h-full object-cover transition-transform duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.06]"
-                                                />
-                                            )}
-                                            {media === "video" && (
-                                                <div className="w-full h-full transition-transform duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]">
-                                                    <VideoPreview src={p.video.src} />
+                                            {media === "thumb" && (
+                                                <div className="relative w-full h-full transition-transform duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]">
+                                                    {p.thumb ? (
+                                                        <img
+                                                            src={p.thumb}
+                                                            alt={`${p.title} — ${p.category}`}
+                                                            loading="lazy"
+                                                            className="absolute inset-0 w-full h-full object-cover"
+                                                        />
+                                                    ) : (
+                                                        <VideoPreview src={p.video.src} />
+                                                    )}
+                                                    {p.video?.src && (
+                                                        <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                                                            <VideoPreview src={p.video.src} isPoster={Boolean(p.video.poster && !p.thumb)} />
+                                                        </div>
+                                                    )}
                                                 </div>
                                             )}
                                             {media === "placeholder" && <CardPlaceholder />}
@@ -139,7 +156,7 @@ export default function SelectedWork() {
                                             <span className="absolute z-10 top-4 left-4 font-mono text-[9px] uppercase tracking-[0.2em] text-bone/90 bg-ink/70 backdrop-blur border border-linebright/60 px-3 py-1.5">
                                                 {p.badge}
                                             </span>
-                                            {media === "video" && (
+                                            {p.video?.src && (
                                                 <span className="absolute z-10 top-4 right-4 font-mono text-[9px] uppercase tracking-[0.2em] text-ember bg-ink/70 backdrop-blur border border-ember/50 px-3 py-1.5">
                                                     Play film
                                                 </span>
