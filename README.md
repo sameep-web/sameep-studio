@@ -69,7 +69,7 @@ video: { kind: "embed", src: "https://www.youtube.com/embed/VIDEO_ID",
          poster: "https://.../thumbnail.jpg" }     // YouTube/Vimeo embed, click-to-play
 ```
 
-- **Upload a film:** drop the file into `frontend/public/videos/` and reference it as `"videos/your-film.mp4"` (works locally and on GitHub Pages). Add a matching poster image — videos without a poster show the placeholder-style notice instead of a thumbnail.
+- **Upload a film:** drop the file into `frontend/public/videos/` and reference it as `"videos/your-film.mp4"` (works locally and on GitHub Pages), **or** host it externally and paste the full URL. Add a matching `poster` image if you have one — videos without a poster show their first frame as the preview automatically.
 - **Embed:** use the platform's `/embed/` URL (YouTube: `https://www.youtube.com/embed/ID`). The iframe only loads after the viewer clicks play, so pages stay fast.
 - Click-to-play is built in: viewers see the poster with a play button; clicking starts playback.
 

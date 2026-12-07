@@ -18,24 +18,16 @@ export function VideoPlaceholder({ title, note, aspect = "aspect-video" }) {
     );
 }
 
-const Poster = ({ poster, title, onPlay }) => (
+const PlayOverlay = ({ onClick }) => (
     <button
-        onClick={onPlay}
+        onClick={onClick}
         data-testid="video-play-button"
-        aria-label={`Play video: ${title}`}
-        className="group relative block w-full h-full overflow-hidden border border-line bg-surface"
+        aria-label="Play film"
+        className="group absolute inset-0 flex items-center justify-center"
     >
-        <img
-            src={poster}
-            alt={`${title} — video preview`}
-            loading="lazy"
-            className="w-full h-full object-cover transition-transform duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-ink/70 via-ink/10 to-ink/20" />
-        <span className="absolute inset-0 flex items-center justify-center">
-            <span className="size-16 md:size-20 rounded-full bg-ember text-ink flex items-center justify-center transition-transform duration-500 group-hover:scale-110 shadow-[0_0_40px_rgba(255,99,56,0.35)]">
-                <Play className="w-6 h-6 md:w-7 md:h-7 translate-x-0.5" fill="currentColor" />
-            </span>
+        <span className="absolute inset-0 bg-gradient-to-t from-ink/70 via-ink/10 to-ink/20" />
+        <span className="relative size-16 md:size-20 rounded-full bg-ember text-ink flex items-center justify-center transition-transform duration-500 group-hover:scale-110 shadow-[0_0_40px_rgba(255,99,56,0.35)]">
+            <Play className="w-6 h-6 md:w-7 md:h-7 translate-x-0.5" fill="currentColor" />
         </span>
         <span className="absolute bottom-4 left-4 font-mono text-[9px] uppercase tracking-[0.22em] text-bone/90 bg-ink/60 backdrop-blur border border-linebright/60 px-3 py-1.5">
             Play film
@@ -45,13 +37,17 @@ const Poster = ({ poster, title, onPlay }) => (
 
 export default function VideoPlayer({ video, title, aspect = "aspect-video", note }) {
     const [playing, setPlaying] = useState(false);
+    const [vertical, setVertical] = useState(false);
 
     if (!video || !video.src) return <VideoPlaceholder title={title} note={note} aspect={aspect} />;
+
+    const onMeta = (e) => setVertical(e.currentTarget.videoHeight > e.currentTarget.videoWidth);
+    const frameClass = vertical ? "aspect-[9/16] max-w-[440px] mx-auto" : aspect;
 
     if (video.kind === "embed") {
         if (playing) {
             return (
-                <div className={`${aspect} border border-line bg-black`}>
+                <div className={`${frameClass} border border-line bg-black`}>
                     <iframe
                         src={video.src}
                         title={`${title} — video`}
@@ -63,8 +59,13 @@ export default function VideoPlayer({ video, title, aspect = "aspect-video", not
             );
         }
         return video.poster ? (
-            <div className={aspect}>
-                <Poster poster={video.poster} title={title} onPlay={() => setPlaying(true)} />
+            <div className={`${frameClass} relative overflow-hidden`}>
+                <img
+                    src={video.poster}
+                    alt={`${title} — video preview`}
+                    className="w-full h-full object-cover"
+                />
+                <PlayOverlay onClick={() => setPlaying(true)} />
             </div>
         ) : (
             <VideoPlaceholder title={title} note="Add a poster image so this embed shows a preview thumbnail." aspect={aspect} />
@@ -75,24 +76,33 @@ export default function VideoPlayer({ video, title, aspect = "aspect-video", not
 
     if (playing) {
         return (
-            <div className={`${aspect} border border-line bg-black`}>
+            <div className={`${frameClass} border border-line bg-black`}>
                 <video
+                    key="play"
                     src={fileSrc}
                     poster={video.poster}
                     controls
                     autoPlay
                     playsInline
                     preload="metadata"
+                    onLoadedMetadata={onMeta}
                     className="w-full h-full object-contain"
                 />
             </div>
         );
     }
-    return video.poster ? (
-        <div className={aspect}>
-            <Poster poster={video.poster} title={title} onPlay={() => setPlaying(true)} />
+    return (
+        <div data-testid="video-preview" className={`${frameClass} relative border border-line bg-surface overflow-hidden`}>
+            <video
+                key="preview"
+                src={`${fileSrc}#t=0.1`}
+                preload="metadata"
+                muted
+                playsInline
+                onLoadedMetadata={onMeta}
+                className="w-full h-full object-cover"
+            />
+            <PlayOverlay onClick={() => setPlaying(true)} />
         </div>
-    ) : (
-        <VideoPlaceholder title={title} note="Add a poster image so the video shows a preview thumbnail before playing." aspect={aspect} />
     );
 }

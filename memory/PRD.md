@@ -23,14 +23,21 @@ Integrate the user's real portfolio projects while preserving the existing desig
 - Components: Navbar, Hero (masked reveal, parallax), Marquee, SelectedWork (filters + placeholder tiles), Services, CreativeLab, StrategyAutomation, About, Contact, Footer, Loader, SmoothScroll, Reveal, LogoMark, VideoPlayer/VideoPlaceholder
 - SEO meta + SVG favicon; lazy images; prefers-reduced-motion respected; production build passing
 
+## Update 3 (2026-12-07): All 11 videos integrated
+The user uploaded all 11 project films (across two batches). Each was identified by content inspection and wired into the correct project's `video` field with a public artifact URL (set via `xtools__set_asset_visibility`), so no placeholder tiles remain:
+- FLACKO (vertical), VÉRAN, GILD & GLAZE, EMBERA COFFEE
+- SONIQ earbuds, AUREL perfume unboxing, GLOW THEORY serum (all AI UGC, disclaimer preserved)
+- PK Tax Classes (vertical, Hindi-language), Physiotherapy Clinic (Polish-language)
+- Sameep personal introduction video, Company brand film (Bedrock)
+VideoPlayer shows first-frame previews (poster fallback) with click-to-play; SelectedWork cards use hover-to-play video previews with a "Play film" chip. PK Tax Classes copy corrected to Hindi-language. Production build passing; all 11 public video URLs return 200.
+
 ## Personas
 - Creative agencies & brands evaluating a studio partner
 - Recruiters hiring AI video creators / creative interns
 - Freelance clients seeking AI product & social content
 
 ## Backlog
-- P1: Upload all 11 project videos to `public/videos/` and wire each project's `video` field (currently placeholders)
 - P1: Real contact links + resume PDF in src/data/site.js (still placeholders)
-- P2: Poster thumbnails for each uploaded video
+- P2: Custom poster thumbnails for the videos (currently first-frame previews)
 - P2: Custom domain + CNAME on GitHub Pages
 - P2: Per-page OG images; keyboard navigation on case studies

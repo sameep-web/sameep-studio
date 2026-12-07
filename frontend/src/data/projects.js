@@ -70,7 +70,11 @@ export const projects = [
             "Lock the sound rhythm before final shot selection",
             "One accent colour, used sparingly, sharpens the whole film",
         ],
-        video: null,
+        video: {
+            kind: "file",
+            src: "https://customer-assets-agu9un31.emergentagent.net/job_sameep-creative--6mekvs3a/artifacts/e7cdb4134542ade8_VID_20260824_042015_585_bsl.mp4",
+            poster: null,
+        },
     },
     {
         type: "ai-commercial",
@@ -112,7 +116,11 @@ export const projects = [
             "Sound design carries perceived production value",
             "Symmetry is the fastest route to 'expensive'",
         ],
-        video: null,
+        video: {
+            kind: "file",
+            src: "https://customer-assets-agu9un31.emergentagent.net/job_sameep-creative--6mekvs3a/artifacts/6ac9a6fd94151eea_lv_0_20260831214544.mp4",
+            poster: null,
+        },
     },
     {
         type: "ai-commercial",
@@ -154,7 +162,11 @@ export const projects = [
             "Lock packaging geometry before generating scenes",
             "A texture library compounds across future projects",
         ],
-        video: null,
+        video: {
+            kind: "file",
+            src: "https://customer-assets-agu9un31.emergentagent.net/job_sameep-creative--6mekvs3a/artifacts/2aded0b1cffe841c_lv_0_20260901174132.mp4",
+            poster: null,
+        },
     },
     {
         type: "ai-commercial",
@@ -196,7 +208,11 @@ export const projects = [
             "Warmth is a lighting decision before it is a grade",
             "Macro intimacy sells craft categories",
         ],
-        video: null,
+        video: {
+            kind: "file",
+            src: "https://customer-assets-agu9un31.emergentagent.net/job_sameep-creative--6mekvs3a/artifacts/589c17c97ff697cb_lv_0_20260830163759.mp4",
+            poster: null,
+        },
     },
 
     // ── AI UGC COMMERCIALS (AI-generated personas — not real testimonials) ──
@@ -240,7 +256,11 @@ export const projects = [
             "Hooks are strategy, not decoration",
             "Vertical-first framing beats cropped 16:9 every time",
         ],
-        video: null,
+        video: {
+            kind: "file",
+            src: "https://customer-assets-agu9un31.emergentagent.net/job_sameep-creative--6mekvs3a/artifacts/812cace51ef6ede1_lv_0_20261125113518.mp4",
+            poster: null,
+        },
     },
     {
         type: "ai-ugc",
@@ -282,7 +302,11 @@ export const projects = [
             "Ritual structure gives unboxings a narrative spine",
             "Consistency locks matter most in persona-led formats",
         ],
-        video: null,
+        video: {
+            kind: "file",
+            src: "https://customer-assets-agu9un31.emergentagent.net/job_sameep-creative--6mekvs3a/artifacts/b779b63f8209c844_lv_0_20261125115914.mp4",
+            poster: null,
+        },
     },
     {
         type: "ai-ugc",
@@ -324,7 +348,11 @@ export const projects = [
             "Texture curation is half the edit",
             "Restraint keeps skin realism out of the uncanny valley",
         ],
-        video: null,
+        video: {
+            kind: "file",
+            src: "https://customer-assets-agu9un31.emergentagent.net/job_sameep-creative--6mekvs3a/artifacts/13a6b9fb98f818d2_1000095876.mp4",
+            poster: null,
+        },
     },
 
     // ── CLIENT PROJECTS ────────────────────────────────────────
@@ -338,7 +366,7 @@ export const projects = [
         thumb: null,
         hero: null,
         gallery: [],
-        cardDescription: "A promotional advertisement created for PK Tax Classes, a coaching institute, introducing its programmes to prospective students.",
+        cardDescription: "A promotional advertisement created for PK Tax Classes, a coaching institute, introducing its programmes to prospective students (Hindi-language).",
         meta: {
             role: "Video Production, Edit",
             timeline: "Client commission",
@@ -346,7 +374,7 @@ export const projects = [
             deliverables: "Promotional advertisement",
         },
         overview:
-            "A promotional advertisement produced for PK Tax Classes, a coaching institute — presenting the institute's offering clearly and confidently to prospective students.",
+            "A promotional advertisement produced for PK Tax Classes, a coaching institute — a Hindi-language film presenting the institute's offering clearly and confidently to prospective students.",
         concept:
             "A trust-first structure: introduce the institute, show the learning environment and close with a clear invitation to enrol.",
         challenge:
@@ -368,7 +396,11 @@ export const projects = [
             "Real environments build trust faster than graphics",
             "A single call to action keeps a promo honest and effective",
         ],
-        video: null,
+        video: {
+            kind: "file",
+            src: "https://customer-assets-agu9un31.emergentagent.net/job_sameep-creative--6mekvs3a/artifacts/033b7f91831be910_VID_20260821_024105_381_bsl.mp4",
+            poster: null,
+        },
     },
     {
         type: "client",
@@ -410,7 +442,11 @@ export const projects = [
             "Practitioners at work are the strongest visuals a clinic has",
             "Native-language messaging is non-negotiable for local campaigns",
         ],
-        video: null,
+        video: {
+            kind: "file",
+            src: "https://customer-assets-agu9un31.emergentagent.net/job_sameep-creative--6mekvs3a/artifacts/2a3e94bb3e03fe69_lv_0_20260829125758.mp4",
+            poster: null,
+        },
     },
 
     // ── PERSONAL BRANDING ──────────────────────────────────────
@@ -454,7 +490,11 @@ export const projects = [
             "One honest minute outperforms three rehearsed ones",
             "Personal branding assets should be reusable everywhere",
         ],
-        video: null,
+        video: {
+            kind: "file",
+            src: "https://customer-assets-agu9un31.emergentagent.net/job_sameep-creative--6mekvs3a/artifacts/5027b165d02e778b_lv_0_20261003215648.mp4",
+            poster: null,
+        },
     },
 
     // ── COMPANY PROJECT ────────────────────────────────────────
@@ -498,7 +538,11 @@ export const projects = [
             "Story structure first, footage second",
             "Honesty scales better than polish in brand storytelling",
         ],
-        video: null,
+        video: {
+            kind: "file",
+            src: "https://customer-assets-agu9un31.emergentagent.net/job_sameep-creative--6mekvs3a/artifacts/5230c20c97f6dfc0_lv_0_20261201213112.mp4",
+            poster: null,
+        },
     },
 ];
 

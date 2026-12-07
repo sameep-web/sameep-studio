@@ -1,6 +1,6 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, Film } from "lucide-react";
 import { EASE, Reveal } from "@/components/Reveal";
 import { projects, workTypes } from "@/data/projects";
@@ -22,6 +22,34 @@ const CardPlaceholder = () => (
         <p className="font-mono text-[8px] uppercase tracking-[0.18em] text-ash/70">Awaiting media upload</p>
     </div>
 );
+
+const VideoPreview = ({ src }) => {
+    const ref = useRef(null);
+    const reduce = useReducedMotion();
+    return (
+        <video
+            ref={ref}
+            src={`${src}#t=0.1`}
+            preload="metadata"
+            muted
+            loop
+            playsInline
+            onMouseEnter={() => {
+                if (!reduce) ref.current?.play?.().catch(() => {});
+            }}
+            onMouseLeave={() => {
+                const v = ref.current;
+                if (v) {
+                    v.pause();
+                    try {
+                        v.currentTime = 0;
+                    } catch (e) {}
+                }
+            }}
+            className="w-full h-full object-cover"
+        />
+    );
+};
 
 export default function SelectedWork() {
     const [filter, setFilter] = useState("all");
@@ -74,6 +102,7 @@ export default function SelectedWork() {
                     <AnimatePresence mode="popLayout">
                         {visible.map((p, i) => {
                             const L = PATTERN[i % PATTERN.length];
+                            const media = p.thumb ? "img" : p.video?.src ? "video" : "placeholder";
                             return (
                                 <motion.div
                                     key={p.slug}
@@ -92,22 +121,26 @@ export default function SelectedWork() {
                                         aria-label={`View case study: ${p.title}`}
                                     >
                                         <div className={`relative overflow-hidden border border-line bg-surface group-hover:border-linebright transition-colors duration-500 ${L.aspect}`}>
-                                            {p.thumb ? (
+                                            {media === "img" && (
                                                 <img
                                                     src={p.thumb}
                                                     alt={`${p.title} — ${p.category}`}
                                                     loading="lazy"
                                                     className="w-full h-full object-cover transition-transform duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.06]"
                                                 />
-                                            ) : (
-                                                <CardPlaceholder />
                                             )}
+                                            {media === "video" && (
+                                                <div className="w-full h-full transition-transform duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]">
+                                                    <VideoPreview src={p.video.src} />
+                                                </div>
+                                            )}
+                                            {media === "placeholder" && <CardPlaceholder />}
                                             <div className="absolute inset-0 bg-gradient-to-t from-ink/60 via-transparent to-ink/10 opacity-70 group-hover:opacity-90 transition-opacity duration-500 pointer-events-none" />
-                                            <span className="absolute top-4 left-4 font-mono text-[9px] uppercase tracking-[0.2em] text-bone/90 bg-ink/60 backdrop-blur border border-linebright/60 px-3 py-1.5">
+                                            <span className="absolute z-10 top-4 left-4 font-mono text-[9px] uppercase tracking-[0.2em] text-bone/90 bg-ink/70 backdrop-blur border border-linebright/60 px-3 py-1.5">
                                                 {p.badge}
                                             </span>
-                                            {p.video?.src && (
-                                                <span className="absolute top-4 right-4 font-mono text-[9px] uppercase tracking-[0.2em] text-ink bg-ember px-3 py-1.5">
+                                            {media === "video" && (
+                                                <span className="absolute z-10 top-4 right-4 font-mono text-[9px] uppercase tracking-[0.2em] text-ember bg-ink/70 backdrop-blur border border-ember/50 px-3 py-1.5">
                                                     Play film
                                                 </span>
                                             )}
