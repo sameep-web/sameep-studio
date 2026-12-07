@@ -72,7 +72,7 @@ export const projects = [
         ],
         video: {
             kind: "file",
-            src: "https://customer-assets-agu9un31.emergentagent.net/job_sameep-creative--6mekvs3a/artifacts/e7cdb4134542ade8_VID_20260824_042015_585_bsl.mp4",
+            src: "videos/flacko-made-to-move.mp4",
             poster: "https://customer-assets-agu9un31.emergentagent.net/job_sameep-creative--6mekvs3a/artifacts/2ecea14a905394e7_Create%20It_%20Urban%20Athlete%20in%20the%20Rain.png",
         },
     },
