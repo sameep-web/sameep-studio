@@ -23,6 +23,16 @@ Integrate the user's real portfolio projects while preserving the existing desig
 - Components: Navbar, Hero (masked reveal, parallax), Marquee, SelectedWork (filters + placeholder tiles), Services, CreativeLab, StrategyAutomation, About, Contact, Footer, Loader, SmoothScroll, Reveal, LogoMark, VideoPlayer/VideoPlaceholder
 - SEO meta + SVG favicon; lazy images; prefers-reduced-motion respected; production build passing
 
+## Update 5 (2026-12-07): Stable video hosting — all 11 films self-hosted
+- **All 11 videos now bundled in `public/videos/`** (H.264 + AAC, MP4, original aspect ratios preserved): 192 MB total. No more dependence on expiring upload URLs.
+- **Backups**: All 11 originals stored in `public/videos-backup/` (194 MB) before any processing.
+- **Re-encoded from HEVC to H.264**: PK Tax Classes (1440×2560 vertical) and FLACKO (1080×1920 vertical) — both now play picture + audio everywhere.
+- **Already H.264**: VÉRAN, GILD & GLAZE, EMBERA, SONIQ, AUREL, GLOW THEORY, Physiotherapy, Personal Intro, Company Brand Film — copied as-is to preserve quality.
+- **Thumbnails bundled**: 3 custom PNG posters (FLACKO campaign, PK Tax classroom, Personal banner) moved to `public/videos/` and referenced locally. Total storage: 386 MB.
+- **PK Tax Classes playback fixed** as part of this batch.
+- Production build passes; all 11 videos verified playing (horizontal + vertical orientations, audio + picture). No changes to titles, descriptions, thumbnails or design.
+- GitHub Pages deployment deferred per user request — final testing and backup first.
+
 ## Update 4 (2026-12-07): Real contact details + service list
 - **Contact section**: replaced placeholder channels with real ones — Email (sameep212@gmail.com, mailto), LinkedIn (/in/sameep-67848b2b6), GitHub (sameep-web), Instagram (@_sameep____). Added recognizable lucide icons, click-to-open behavior (mailto for email, new tab for socials), removed the "placeholder" note and resume slot.
 - **Services list**: updated to reflect actual offerings — AI Video Production, Branding & Creative Direction, AI Product Photography, AI UGC Commercials, Brand Films & Video Production. Preserved layout and numbering.
@@ -43,7 +53,7 @@ VideoPlayer shows first-frame previews (poster fallback) with click-to-play; Sel
 - Freelance clients seeking AI product & social content
 
 ## Backlog
-- P1: Stable video hosting — re-encode the remaining 9 HEVC films to H.264 and bundle them (2 done: FLACKO + PK Tax Classes)
-- P2: Custom poster thumbnails for the videos (currently first-frame previews)
+- P2: Custom poster thumbnails for the remaining 8 videos (3 custom ones done: FLACKO, PK Tax, Personal Intro)
 - P2: Custom domain + CNAME on GitHub Pages
 - P2: Per-page OG images; keyboard navigation on case studies
+- P3: Resume link (deferred to later update)
