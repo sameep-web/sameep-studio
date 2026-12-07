@@ -1,57 +1,61 @@
-import { useEffect } from "react";
+import { Component, useEffect } from "react";
+import { HashRouter, Routes, Route, useLocation } from "react-router-dom";
+import SmoothScroll from "@/components/SmoothScroll";
+import Loader from "@/components/Loader";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
+import HomePage from "@/pages/HomePage";
+import CaseStudyPage from "@/pages/CaseStudyPage";
+import { scrollTop } from "@/lib/scroll";
 import "@/App.css";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import axios from "axios";
-import { HOME } from "@/constants/testIds";
 
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
-const API = `${BACKEND_URL}/api`;
-
-const Home = () => {
-  const helloWorldApi = async () => {
-    try {
-      const response = await axios.get(`${API}/`);
-      console.log(response.data.message);
-    } catch (e) {
-      console.error(e, `errored out requesting / api`);
-    }
-  };
-
-  useEffect(() => {
-    helloWorldApi();
-  }, []);
-
-  return (
-    // The marker attribute below lets the platform probe detect the stock splash — remove it with this page
-    <div data-emergent-splash>
-      <header className="App-header">
-        <a
-          data-testid={HOME.emergentLink}
-          className="App-link"
-          href="https://emergent.sh"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <img src="https://avatars.githubusercontent.com/in/1201222?s=120&u=2686cf91179bbafbc7a71bfbc43004cf9ae1acea&v=4" />
-        </a>
-        <p className="mt-5">Building something incredible ~!</p>
-      </header>
-    </div>
-  );
+const ScrollToTop = () => {
+    const { pathname } = useLocation();
+    useEffect(() => {
+        scrollTop();
+    }, [pathname]);
+    return null;
 };
 
-function App() {
-  return (
-    <div className="App">
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Home />}>
-            <Route index element={<Home />} />
-          </Route>
-        </Routes>
-      </BrowserRouter>
-    </div>
-  );
+class ErrorBoundary extends Component {
+    constructor(props) {
+        super(props);
+        this.state = { error: null };
+    }
+    static getDerivedStateFromError(error) {
+        return { error };
+    }
+    render() {
+        if (this.state.error) {
+            return (
+                <div className="min-h-screen bg-ink text-bone flex flex-col items-center justify-center px-8 text-center">
+                    <p className="eyebrow mb-6">Something broke</p>
+                    <p className="text-ash max-w-md">Please reload the page. If the issue persists, check the console for details.</p>
+                </div>
+            );
+        }
+        return this.props.children;
+    }
 }
 
-export default App;
+export default function App() {
+    return (
+        <ErrorBoundary>
+            <HashRouter>
+                <SmoothScroll />
+                <Loader />
+                <Navbar />
+                <ScrollToTop />
+                <main>
+                    <Routes>
+                        <Route path="/" element={<HomePage />} />
+                        <Route path="/work/:slug" element={<CaseStudyPage />} />
+                        <Route path="*" element={<HomePage />} />
+                    </Routes>
+                    <Footer />
+                </main>
+                <div className="grain pointer-events-none fixed inset-0 z-[70] opacity-[0.05]" aria-hidden="true" />
+            </HashRouter>
+        </ErrorBoundary>
+    );
+}

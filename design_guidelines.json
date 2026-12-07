@@ -1,0 +1,403 @@
+{
+  "theme": "dark",
+  "project_name": "SAMEEP STUDIO",
+  "positioning": "AI Creative Producer & Visual Storyteller",
+  "tagline": "We transform ideas into compelling visual experiences through creative direction, AI-powered production, branding and storytelling.",
+  "color_palette": {
+    "primary_background": "#101114",
+    "secondary_background": "#18191D",
+    "card_background": "#202126",
+    "primary_text": "#F0EEE9",
+    "secondary_text": "#A5A5A5",
+    "accent": "#FF6338",
+    "accent_hover": "#FF7B54",
+    "border_subtle": "#282A30",
+    "border_active": "#3E414A",
+    "overlay_glass": "rgba(16, 17, 20, 0.85)"
+  },
+  "typography": {
+    "font_families": {
+      "headline": "'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif",
+      "body": "'Inter', -apple-system, BlinkMacSystemFont, sans-serif",
+      "mono_accent": "'JetBrains Mono', 'Space Grotesk', monospace"
+    },
+    "scale_hierarchy": {
+      "h1_hero": "text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.08]",
+      "h2_section": "text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight leading-[1.15]",
+      "h3_sub": "text-xl sm:text-2xl font-semibold tracking-normal leading-snug",
+      "h4_card": "text-lg sm:text-xl font-medium tracking-normal",
+      "eyebrow_label": "text-xs uppercase font-mono tracking-[0.22em] text-[#FF6338]",
+      "body_lead": "text-base sm:text-lg text-[#A5A5A5] leading-relaxed",
+      "body_regular": "text-sm sm:text-base text-[#A5A5A5] leading-relaxed",
+      "small_caption": "text-xs text-[#7A7D85] tracking-wider uppercase font-mono"
+    }
+  },
+  "visual_enhancers": {
+    "grain_overlay": "pointer-events-none fixed inset-0 opacity-[0.035] mix-blend-overlay z-40 bg-[radial-gradient(#F0EEE9_1px,transparent_1px)] [background-size:16px_16px]",
+    "cinematic_glow": "radial-gradient(circle at 50% 20%, rgba(255,99,56,0.08) 0%, rgba(16,17,20,0) 70%)",
+    "glass_header": "backdrop-blur-xl bg-[#101114]/85 border-b border-[#282A30]/60",
+    "card_hover_treatment": "transition-all duration-300 ease-out hover:border-[#3E414A] hover:-translate-y-1 hover:shadow-[0_12px_36px_rgba(0,0,0,0.5)]",
+    "interactive_badge": "inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono border border-[#282A30] bg-[#18191D] text-[#F0EEE9]"
+  },
+  "routing_and_architecture": {
+    "router": "HashRouter from 'react-router-dom' (for seamless GitHub Pages and static preview compatibility)",
+    "routes": [
+      {
+        "path": "/",
+        "component": "HomePage (Hero, Marquee, Selected Work, Services, Creative Lab, Strategy & Automation, About, Contact, Footer)"
+      },
+      {
+        "path": "/work/:slug",
+        "component": "CaseStudyPage (Hero media, Overview, Creative Concept, Challenge/Objective, Direction, Moodboard, Production Workflow, Tools, Gallery, Contribution, Related Projects, Back button)"
+      }
+    ]
+  },
+  "image_urls": {
+    "projects": [
+      {
+        "id": "flacko-made-to-move",
+        "slug": "flacko-made-to-move",
+        "title": "FLACKO: MADE TO MOVE",
+        "category": "AI Commercial / Footwear",
+        "year": "2025",
+        "thumbnail": "https://images.unsplash.com/photo-1508125673219-7cec6bc90159?crop=entropy&cs=srgb&fm=jpg&q=85&w=1200",
+        "hero_image": "https://images.unsplash.com/photo-1508125673219-7cec6bc90159?crop=entropy&cs=srgb&fm=jpg&q=85&w=1800",
+        "gallery": [
+          "https://images.unsplash.com/photo-1648586383984-5555e558b1a9?crop=entropy&cs=srgb&fm=jpg&q=85&w=1000",
+          "https://images.unsplash.com/photo-1650665699200-a8105d6000be?crop=entropy&cs=srgb&fm=jpg&q=85&w=1000",
+          "https://images.unsplash.com/photo-1732559671149-d91b6ddc141a?crop=entropy&cs=srgb&fm=jpg&q=85&w=1000"
+        ],
+        "description": "High-velocity kinetic AI commercial capturing urban night runner kinetics and neon reflective footwear textures.",
+        "badge": "SPECULATIVE DEMO",
+        "tools": ["Kling AI", "Midjourney v6", "Veo", "CapCut Pro", "Premiere"]
+      },
+      {
+        "id": "perfume-campaign",
+        "slug": "perfume-campaign",
+        "title": "EAU NOCTURNE: ESSENCE OF DUSK",
+        "category": "Luxury Product Advertising",
+        "year": "2025",
+        "thumbnail": "https://images.unsplash.com/photo-1780943004155-1b2c5424fb2e?crop=entropy&cs=srgb&fm=jpg&q=85&w=1200",
+        "hero_image": "https://images.unsplash.com/photo-1780943004155-1b2c5424fb2e?crop=entropy&cs=srgb&fm=jpg&q=85&w=1800",
+        "gallery": [
+          "https://images.pexels.com/photos/16445070/pexels-photo-16445070.jpeg?auto=compress&cs=tinysrgb&dpr=2&w=1000",
+          "https://images.pexels.com/photos/15096784/pexels-photo-15096784.jpeg?auto=compress&cs=tinysrgb&dpr=2&w=1000",
+          "https://images.unsplash.com/photo-1773615098146-2341d1b72997?crop=entropy&cs=srgb&fm=jpg&q=85&w=1000"
+        ],
+        "description": "Photorealistic AI light refraction study for an ultra-luxury niche fragrance bottle suspended over raw basalt stone.",
+        "badge": "CONCEPT PIECE",
+        "tools": ["Google Flow", "Flux.1 Dev", "Magnific AI", "Photoshop", "After Effects"]
+      },
+      {
+        "id": "watch-commercial",
+        "slug": "watch-commercial",
+        "title": "CHRONO X: ARCHITECTURE OF TIME",
+        "category": "Product Commercial / Cinematic",
+        "year": "2024",
+        "thumbnail": "https://images.unsplash.com/photo-1670177257750-9b47927f68eb?crop=entropy&cs=srgb&fm=jpg&q=85&w=1200",
+        "hero_image": "https://images.unsplash.com/photo-1670177257750-9b47927f68eb?crop=entropy&cs=srgb&fm=jpg&q=85&w=1800",
+        "gallery": [
+          "https://images.unsplash.com/photo-1600003014608-c2ccc1570a65?crop=entropy&cs=srgb&fm=jpg&q=85&w=1000",
+          "https://images.unsplash.com/photo-1634140704051-58a787556cd1?crop=entropy&cs=srgb&fm=jpg&q=85&w=1000",
+          "https://images.unsplash.com/photo-1600003014637-ff82a275e191?crop=entropy&cs=srgb&fm=jpg&q=85&w=1000"
+        ],
+        "description": "Microscopic mechanical precision and atmospheric carbon smoke choreography created with generative multi-pass rendering.",
+        "badge": "SPECULATIVE DEMO",
+        "tools": ["Veo 2", "Kling AI", "Claude Code", "DaVinci Resolve"]
+      },
+      {
+        "id": "skincare-campaign",
+        "slug": "skincare-campaign",
+        "title": "AURA HYDRATE: BIO-CELLULAR BOTANICS",
+        "category": "Beauty / AI Product Creative",
+        "year": "2024",
+        "thumbnail": "https://images.unsplash.com/photo-1608248597359-54830113f834?crop=entropy&cs=srgb&fm=jpg&q=85&w=1200",
+        "hero_image": "https://images.unsplash.com/photo-1608248597359-54830113f834?crop=entropy&cs=srgb&fm=jpg&q=85&w=1800",
+        "gallery": [
+          "https://images.unsplash.com/photo-1556228720-195a672e8a03?crop=entropy&cs=srgb&fm=jpg&q=85&w=1000",
+          "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?crop=entropy&cs=srgb&fm=jpg&q=85&w=1000"
+        ],
+        "description": "Ethereal moisture droplet physics, mineral micro-textures and tactile botanical glass packaging simulations.",
+        "badge": "SPECULATIVE DEMO",
+        "tools": ["Midjourney v6.1", "Canva Pro", "Runway Gen-3", "Topaz Video AI"]
+      },
+      {
+        "id": "ugc-social-content",
+        "slug": "ugc-social-content",
+        "title": "HYPERFEED: NEXT-GEN AI SOCIAL ADS",
+        "category": "Social Media / Short-form Video",
+        "year": "2024",
+        "thumbnail": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?crop=entropy&cs=srgb&fm=jpg&q=85&w=1200",
+        "hero_image": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?crop=entropy&cs=srgb&fm=jpg&q=85&w=1800",
+        "gallery": [
+          "https://images.unsplash.com/photo-1579783902614-a3fb3927b675?crop=entropy&cs=srgb&fm=jpg&q=85&w=1000",
+          "https://images.unsplash.com/photo-1550745165-9bc0b252726f?crop=entropy&cs=srgb&fm=jpg&q=85&w=1000"
+        ],
+        "description": "High-retention 9:16 vertical short-form creative pipeline blending algorithmic pacing, bold kinetic subtitles and avatar hook sequencing.",
+        "badge": "EXPERIMENTAL PIPELINE",
+        "tools": ["CapCut Pro", "HeyGen", "ElevenLabs", "Claude Code", "Kling AI"]
+      }
+    ],
+    "creative_lab": [
+      {
+        "id": "lab-1",
+        "title": "LUMINESCENT ORGANIC HYBRIDS",
+        "tag": "experimental-visuals",
+        "tag_label": "Experimental AI Visuals",
+        "aspect": "aspect-[4/5]",
+        "image": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?crop=entropy&cs=srgb&fm=jpg&q=85&w=800",
+        "prompt_concept": "Bioluminescent deep sea flora intertwined with synthetic titanium wires",
+        "engine": "Flux.1 Pro"
+      },
+      {
+        "id": "lab-2",
+        "title": "CYBERNETIC MONOLITH TEMPLE",
+        "tag": "ai-environments",
+        "tag_label": "AI Environments",
+        "aspect": "aspect-[16/9]",
+        "image": "https://images.unsplash.com/photo-1508739773434-c26b3d09e071?crop=entropy&cs=srgb&fm=jpg&q=85&w=1000",
+        "prompt_concept": "Brutalist obsidian architecture illuminated by low red sun in a sandstorm",
+        "engine": "Midjourney v6"
+      },
+      {
+        "id": "lab-3",
+        "title": "CHRONO ACTOR: SEED RETENTION",
+        "tag": "character-consistency",
+        "tag_label": "Character Consistency",
+        "aspect": "aspect-[3/4]",
+        "image": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?crop=entropy&cs=srgb&fm=jpg&q=85&w=800",
+        "prompt_concept": "Consistent facial geometry tracking across 12 distinct lighting setups",
+        "engine": "FaceID LoRA + Kling"
+      },
+      {
+        "id": "lab-4",
+        "title": "FERROFLUID HIGH-SPEED CHOREOGRAPHY",
+        "tag": "image-to-video",
+        "tag_label": "Image-to-Video",
+        "aspect": "aspect-[1/1]",
+        "image": "https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?crop=entropy&cs=srgb&fm=jpg&q=85&w=800",
+        "prompt_concept": "Magnetic liquid erupting into spires synced to 140bpm sub-bass",
+        "engine": "Kling 1.5 HD"
+      },
+      {
+        "id": "lab-5",
+        "title": "NEO-TOKYO SHADOW DRIFT",
+        "tag": "motion-graphics",
+        "tag_label": "Motion Graphics",
+        "aspect": "aspect-[16/9]",
+        "image": "https://images.unsplash.com/photo-1514565131-fce0801e5785?crop=entropy&cs=srgb&fm=jpg&q=85&w=1000",
+        "prompt_concept": "Kinetic typography deconstructed in three-dimensional wet asphalt reflections",
+        "engine": "After Effects + Veo"
+      },
+      {
+        "id": "lab-6",
+        "title": "FIBER DYNAMICS & SPECTRAL REFRACTION",
+        "tag": "generative-techniques",
+        "tag_label": "Generative Techniques",
+        "aspect": "aspect-[4/5]",
+        "image": "https://images.unsplash.com/photo-1550684848-fac1c5b4e853?crop=entropy&cs=srgb&fm=jpg&q=85&w=800",
+        "prompt_concept": "Prismatic light beams passing through synthetic woven micro-mesh",
+        "engine": "Stable Diffusion XL"
+      }
+    ],
+    "about_portrait": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?crop=entropy&cs=srgb&fm=jpg&q=85&w=900"
+  },
+  "sections_breakdown": {
+    "navigation": {
+      "type": "Sticky Minimal Nav",
+      "brand": {
+        "text": "SAMEEP STUDIO",
+        "role": "AI Creative Producer",
+        "badge": "AVAILABLE FOR Q2/Q3"
+      },
+      "links": [
+        {"name": "WORK", "target": "#work", "test_id": "nav-link-work"},
+        {"name": "SERVICES", "target": "#services", "test_id": "nav-link-services"},
+        {"name": "CREATIVE LAB", "target": "#lab", "test_id": "nav-link-lab"},
+        {"name": "ABOUT", "target": "#about", "test_id": "nav-link-about"},
+        {"name": "CONTACT", "target": "#contact", "test_id": "nav-link-contact", "accent": true}
+      ]
+    },
+    "hero": {
+      "headline_line_1": "IDEAS INTO",
+      "headline_line_2": "VISUAL EXPERIENCES.",
+      "sub_headline": "WE IMAGINE. WE CREATE. WE MAKE IT HAPPEN.",
+      "paragraph": "Sameep Studio bridges high-concept creative direction with next-generation generative AI production. From cinematic commercial spots to editorial brand universes, we deliver impossible visuals with uncompromising precision.",
+      "ctas": [
+        {"label": "EXPLORE SELECTED WORK", "href": "#work", "variant": "accent", "test_id": "hero-cta-explore"},
+        {"label": "LET'S COLLABORATE", "href": "#contact", "variant": "outline", "test_id": "hero-cta-contact"}
+      ],
+      "meta_items": [
+        {"label": "FOCUS", "value": "AI Video & Brand Storytelling"},
+        {"label": "LOCATION", "value": "Global / Remote Studio"},
+        {"label": "AVAILABILITY", "value": "Accepting Select Commissions"}
+      ]
+    },
+    "editorial_marquee": {
+      "items": [
+        "AI COMMERCIAL PRODUCTION",
+        "—",
+        "CINEMATIC STORYTELLING",
+        "—",
+        "CREATIVE DIRECTION",
+        "—",
+        "GENERATIVE ENVIRONMENTS",
+        "—",
+        "PRODUCT PHOTOGRAPHY",
+        "—",
+        "WORKFLOW AUTOMATION",
+        "—",
+        "MOTION DESIGN"
+      ]
+    },
+    "selected_work": {
+      "layout": "Asymmetric editorial 5-slot grid with varying span ratios (Mode A Tetris bento)",
+      "badge_notice": "ALL PROJECTS ARE SPECULATIVE / DEMONSTRATION WORK CRAFTED FOR ARTISTIC & METHODOLOGICAL SHOWCASE."
+    },
+    "services": {
+      "items": [
+        {
+          "number": "01",
+          "title": "AI VIDEO PRODUCTION & ADVERTISING",
+          "tagline": "Cinematic visual stories generated at the frontier of motion intelligence.",
+          "bullets": ["Photorealistic commercial spot generation", "Kling / Veo / Gen-3 prompt engineering", "Multi-pass character consistency", "Audio-reactive pacing & sound architecture"]
+        },
+        {
+          "number": "02",
+          "title": "BRANDING & CREATIVE DIRECTION",
+          "tagline": "Cohesive aesthetic languages built for brands that reject the ordinary.",
+          "bullets": ["Brand visual identity & mood universes", "Cross-medium art direction guidelines", "Campaign narrative arc design", "High-contrast editorial systems"]
+        },
+        {
+          "number": "03",
+          "title": "AI PRODUCT PHOTOGRAPHY",
+          "tagline": "Studio-grade product visuals without expensive physical soundstages.",
+          "bullets": ["Impossible macro lighting setups", "Virtual physics & fluid simulation", "360-degree virtual packshots", "Hyper-detailed material reflections"]
+        },
+        {
+          "number": "04",
+          "title": "CONTENT STRATEGY & STORYTELLING",
+          "tagline": "Narrative architecture engineered to capture attention in high-velocity feeds.",
+          "bullets": ["Hook psychology & script engineering", "Multi-format platform adaptations", "Episodic short-form storytelling", "Editorial publishing pacing"]
+        },
+        {
+          "number": "05",
+          "title": "AI AUTOMATION & CREATIVE WORKFLOWS",
+          "tagline": "Custom pipelines connecting generative models into unified studio pipelines.",
+          "bullets": ["Automated video assembly pipelines", "Custom CLI & batch processing scripts", "AutoVideoEditor custom software integration", "Asset tagging & multi-aspect rendering"]
+        }
+      ]
+    },
+    "creative_lab": {
+      "title": "THE CREATIVE LAB",
+      "eyebrow": "UNRESTRICTED EXPERIMENTATION",
+      "description": "Where we stress-test new checkpoints, train bespoke LoRAs, and explore glitch aesthetics before bringing them to client commissions.",
+      "filters": [
+        {"id": "all", "label": "ALL LAB DROPS"},
+        {"id": "experimental-visuals", "label": "EXPERIMENTAL VISUALS"},
+        {"id": "ai-environments", "label": "AI ENVIRONMENTS"},
+        {"id": "character-consistency", "label": "CHARACTER CONSISTENCY"},
+        {"id": "image-to-video", "label": "IMAGE-TO-VIDEO"},
+        {"id": "motion-graphics", "label": "MOTION GRAPHICS"},
+        {"id": "generative-techniques", "label": "GENERATIVE TECHNIQUES"}
+      ]
+    },
+    "strategy_automation": {
+      "eyebrow": "SYSTEMIC CREATIVITY",
+      "title": "CREATIVE STRATEGY + AI AUTOMATION",
+      "software_spotlight": {
+        "title": "AutoVideoEditor",
+        "status": "IN ACTIVE DEVELOPMENT",
+        "type": "Personal Software Project",
+        "description": "An open, modular automation pipeline designed to take raw generated video clips, speech timestamps, and brand sound effects, orchestrating final delivery cuts via programmatic FFmpeg and intelligent scene-score alignment.",
+        "architecture_points": [
+          "Automated cut-detection and beat-synchronization",
+          "Dynamic text-to-caption kinetic overlays",
+          "Color grade consistency normalization across diffusion outputs",
+          "Batch output generation in 9:16, 1:1, and 16:9 simultaneously"
+        ]
+      }
+    },
+    "about": {
+      "eyebrow": "BEHIND THE CREATIVE WORK",
+      "title": "SAMEEP",
+      "role": "AI Creative Producer, Visual Storyteller & Workflow Engineer",
+      "bio_paragraphs": [
+        "I'm Sameep, an emerging creative professional working at the intersection of visual storytelling, artificial intelligence and digital creativity.",
+        "With a background combining visual aesthetics, freelance production, and technical workflow engineering, I explore how generative models can amplify human taste rather than replace it.",
+        "When I'm not orchestrating diffusion frames, you'll find me experimenting with procedural audio design, dissecting cinema cinematography, and building automation tools like AutoVideoEditor."
+      ],
+      "tools_list": [
+        {"name": "Google Flow", "cat": "Prompt Orchestration"},
+        {"name": "Veo / Veo 2", "cat": "Cinematic Motion"},
+        {"name": "Kling AI", "cat": "Kinetic Physics"},
+        {"name": "Canva Pro", "cat": "Rapid Comps"},
+        {"name": "CapCut Pro", "cat": "Social Velocity"},
+        {"name": "Claude Code", "cat": "Logic & Automation"},
+        {"name": "Midjourney v6.1", "cat": "Visual Textures"},
+        {"name": "DaVinci Resolve", "cat": "Finishing & Color"}
+      ]
+    },
+    "contact": {
+      "eyebrow": "COLLABORATION & INQUIRIES",
+      "headline": "HAVE AN IDEA? LET'S MAKE IT REAL.",
+      "subtext": "Currently booking Q2/Q3 2025 projects. Open to speculative brand briefs, creative direction consulting, and AI pipeline advisory.",
+      "channels": [
+        {"name": "Email", "value": "sameep.studio.creative@gmail.com", "action": "mailto:sameep.studio.creative@gmail.com"},
+        {"name": "Instagram", "value": "@sameep.visuals", "action": "https://instagram.com"},
+        {"name": "LinkedIn", "value": "linkedin.com/in/sameep-creative", "action": "https://linkedin.com"},
+        {"name": "GitHub", "value": "github.com/sameep-studio", "action": "https://github.com"},
+        {"name": "Resume / CV", "value": "Download Creative Deck (PDF)", "action": "#resume"}
+      ]
+    }
+  },
+  "case_study_template": {
+    "sections": [
+      "Hero Media (Cinematic 21:9 image with title, category, year & speculative demo disclaimer)",
+      "Project Overview & Meta Grid (Role, Timeline, Deliverables, Tools Used)",
+      "The Creative Concept & Narrative Arc",
+      "The Challenge & Strategic Objective",
+      "Creative Direction & Visual Palette (color swatches & typographic approach)",
+      "Moodboard & Research (curated visual references and lighting study)",
+      "Production Workflow & Prompt Architecture (step-by-step from raw diffusion to final grade)",
+      "Tools & Stack (badges)",
+      "Editorial Gallery (3-4 full bleed and split stills)",
+      "Sameep's Individual Contribution & Takeaways",
+      "Related Projects Navigation (Previous / Next case study)"
+    ]
+  },
+  "interactive_components": {
+    "smooth_scroll": "Lenis momentum scroll wrapper (disabled on prefers-reduced-motion)",
+    "page_transition": "Framer Motion route fade and scale transitions",
+    "masked_hero_reveal": "Framer motion staggered translateY reveal inside overflow-hidden span wrappers",
+    "lab_filter": "Instant reactive category filtering with layout animations",
+    "contact_form_feedback": "Sonner toast notification on inquiry copy or send simulation",
+    "availability_pulse": "Live glowing pulse indicator in navigation and contact bar"
+  },
+  "test_id_conventions": {
+    "nav_bar": "main-navbar",
+    "nav_brand": "nav-brand-link",
+    "nav_work": "nav-link-work",
+    "nav_services": "nav-link-services",
+    "nav_lab": "nav-link-lab",
+    "nav_about": "nav-link-about",
+    "nav_contact": "nav-link-contact",
+    "hero_cta_work": "hero-cta-work",
+    "hero_cta_contact": "hero-cta-contact",
+    "project_card_prefix": "project-card-",
+    "case_study_back_btn": "case-study-back-button",
+    "lab_filter_btn_prefix": "lab-filter-",
+    "lab_item_prefix": "lab-card-",
+    "contact_email_link": "contact-link-email",
+    "contact_submit_btn": "contact-form-submit-button"
+  },
+  "UNIVERSAL_GUIDELINES_FOR_MAIN_AGENT": [
+    "Never use generic centered layouts or template SaaS cards. Maintain an editorial Swiss-meets-Cinema asymmetric structure.",
+    "Strictly honor the exact color codes: #101114 (canvas), #18191D (secondary), #202126 (surfaces), #F0EEE9 (text), #A5A5A5 (secondary text), and #FF6338 (orange accent used sparingly).",
+    "Ensure Space Grotesk is loaded and configured for headings and uppercase labels, with Inter for long-form reading text.",
+    "Clearly label all project works and lab drops as speculative demonstration work — never claim fabricated corporate endorsements.",
+    "Case study pages must be rendered via HashRouter at #/work/:slug with full detailed breakdowns populated from a centralized projectsData.js file.",
+    "Include every required data-testid attribute on interactive elements (links, filters, forms, buttons) to guarantee test suites succeed.",
+    "Implement Lenis smooth scrolling or graceful fallback, and test production build with `yarn build`."
+  ]
+}
