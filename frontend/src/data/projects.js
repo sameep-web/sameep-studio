@@ -1,13 +1,32 @@
 // ─────────────────────────────────────────────────────────────
-// CENTRAL PROJECT DATA — every project, case study and lab drop
-// lives here. Replace media URLs with your real work, edit the
-// copy freely, and add new projects by copying a block.
-// All projects below are SELF-INITIATED / SPECULATIVE concepts
-// using placeholder media — no client work is claimed.
+// CENTRAL PROJECT DATA — every project and case study lives here.
+//
+// HOW TO EDIT
+// - type: one of "ai-commercial" | "ai-ugc" | "client" | "personal" | "company"
+//   (labels shown on the site come from workTypes below)
+// - video: { kind: "file", src: "videos/my-film.mp4", poster: "url or path" }
+//          { kind: "embed", src: "https://www.youtube.com/embed/ID", poster: "..." }
+//          null → shows a clear "video placeholder" tile until you upload media
+//          Files go in frontend/public/videos/ and are referenced as "videos/my-film.mp4"
+// - thumb / hero / gallery: image URLs or local public/ paths (set to null/[] if none yet)
+// - Every text field is plain copy — edit freely.
+//
+// AI UGC projects are clearly labelled on the site: AI-generated personas
+// and voices, NOT genuine customer testimonials.
 // ─────────────────────────────────────────────────────────────
 
+export const workTypes = [
+    { id: "ai-commercial", label: "AI Commercials" },
+    { id: "ai-ugc", label: "AI UGC Commercials" },
+    { id: "client", label: "Client Projects" },
+    { id: "personal", label: "Personal Branding" },
+    { id: "company", label: "Company Project" },
+];
+
 export const projects = [
+    // ── AI COMMERCIALS ─────────────────────────────────────────
     {
+        type: "ai-commercial",
         slug: "flacko-made-to-move",
         title: "FLACKO: MADE TO MOVE",
         category: "AI Commercial / Footwear Advertising",
@@ -54,186 +73,430 @@ export const projects = [
         video: null,
     },
     {
-        slug: "perfume-campaign",
-        title: "PERFUME CAMPAIGN",
-        category: "Luxury Product Advertising",
+        type: "ai-commercial",
+        slug: "veran-time-reimagined",
+        title: "VÉRAN — TIME, REIMAGINED",
+        category: "AI Commercial / Luxury Watch",
         year: "2025",
         badge: "Self-initiated concept",
-        thumb: "https://static.prod-images.emergentagent.com/jobs/3ba630d0-eb76-4848-9c61-357f6e46c00f/images/d3f4bd7651d181aa8c8bcc17c473cfae8840644ce961edaa32dc1c989c82e7d8.jpeg",
-        hero: "https://static.prod-images.emergentagent.com/jobs/3ba630d0-eb76-4848-9c61-357f6e46c00f/images/d3f4bd7651d181aa8c8bcc17c473cfae8840644ce961edaa32dc1c989c82e7d8.jpeg",
-        gallery: [
-            "https://images.unsplash.com/photo-1598634222670-87c5f558119c?crop=entropy&cs=srgb&fm=jpg&q=85&w=1400",
-            "https://static.prod-images.emergentagent.com/jobs/3ba630d0-eb76-4848-9c61-357f6e46c00f/images/d3f4bd7651d181aa8c8bcc17c473cfae8840644ce961edaa32dc1c989c82e7d8.jpeg",
-            "https://images.unsplash.com/photo-1615160460366-2c9a41771b51?crop=entropy&cs=srgb&fm=jpg&q=85&w=1400",
-        ],
-        cardDescription: "A luxury light-refraction study: a fragrance bottle suspended over raw basalt, dusk rendered generatively.",
+        thumb: null,
+        hero: null,
+        gallery: [],
+        cardDescription: "A luxury watch commercial reimagining time as light and geometry — macro mechanics, atmosphere and precision rhythm, generated end-to-end with AI.",
         meta: {
-            role: "Concept, AI Imagery, Grade",
-            timeline: "2-week self-initiated study",
-            status: "Speculative — not client work",
-            deliverables: "Campaign stills, mood film concept",
+            role: "Concept, AI Production, Edit",
+            timeline: "Self-initiated production",
+            status: "Speculative concept — fictional brand",
+            deliverables: "Hero commercial, cutdowns, key stills",
         },
         overview:
-            "A luxury product study asking whether generative imagery can carry the material honesty of high-end fragrance advertising — glass, stone and light — without a physical set.",
+            "VÉRAN is a fictional luxury watch brand and a study in translating horological craft into generative imagery: macro mechanics, controlled light and a pace that feels engineered rather than edited.",
         concept:
-            "Dusk in a bottle. The campaign imagines warmth leaving the day: a faceted flacon resting on raw basalt, lit the way luxury houses light their heroes — one warm source, deep shadow, quiet gravity.",
+            "Time, Reimagined treats the movement as architecture — slow reveals, drifting atmosphere and precision cuts timed to a mechanical sound design.",
         challenge:
-            "AI models tend to over-decorate glass. The objective was restrained realism: accurate refraction, believable caustics on stone and a colour grade that whispers instead of shouting.",
+            "Keeping gear geometry, jewel placement and case proportions believable across a full edit — the exact places generative models most often break.",
         direction:
-            "Minimal composition, maximal material. Warm rim light against near-black, generous negative space and slow vertical camera moves — restraint as the luxury signal.",
-        moodNotes: ["Basalt & mineral textures", "Single-source rim lighting", "Slow vertical drift shots"],
+            "Cold steel against warm ember accents, symmetrical framing and museum-style lighting: restraint as the luxury signal.",
+        moodNotes: [],
         workflow: [
-            { step: "01", title: "Material Study", detail: "Reference plates of real glass, basalt and haze to anchor the model's vocabulary." },
-            { step: "02", title: "Hero Still Passes", detail: "Iterated prompt architecture on bottle geometry, caustics and rim light." },
-            { step: "03", title: "Atmosphere Build", detail: "Layered haze and dust plates composited behind the hero for depth." },
-            { step: "04", title: "Grade", detail: "Split-toned towards amber shadow warmth; blacks kept lifted but inky." },
-            { step: "05", title: "Delivery Mockups", detail: "Cutdown crops for print, OOH and vertical feed placements." },
+            { step: "01", title: "Anatomy Study", detail: "Macro horology references locked before generation to guide mechanical detail." },
+            { step: "02", title: "Look Development", detail: "Steel tones, ember accents and atmospheric plates defined as the film's palette." },
+            { step: "03", title: "Motion Generation", detail: "Multi-pass macro generation with reference-locked seeds for mechanical consistency." },
+            { step: "04", title: "Edit & Grade", detail: "Percussive cut synced to tick accents; contrast-first finishing grade." },
         ],
-        tools: ["Google Flow", "Flux.1", "Magnific AI", "Photoshop", "After Effects"],
+        tools: ["Veo", "Kling AI", "CapCut", "DaVinci Resolve"],
         contribution:
-            "Conceived, generated and finished as a personal demonstration of AI product photography — from material research to final grade — with every asset replaceable by real client work.",
+            "Conceived, generated and finished end-to-end as a personal demonstration of AI watch advertising — from anatomy research to final grade.",
         takeaways: [
-            "Material references matter more than style keywords",
-            "Restraint in prompt detail preserves realism",
-            "Grade last, always — it unifies otherwise inconsistent outputs",
-        ],
-        video: null,
-    },
-    {
-        slug: "watch-commercial",
-        title: "WATCH COMMERCIAL",
-        category: "Product Commercial / Cinematic Production",
-        year: "2024",
-        badge: "Self-initiated concept",
-        thumb: "https://static.prod-images.emergentagent.com/jobs/3ba630d0-eb76-4848-9c61-357f6e46c00f/images/4a8225649a3cbeb7f904b5ee5777a5e966dc3a097566c0f9896e1fe756a03fbc.jpeg",
-        hero: "https://static.prod-images.emergentagent.com/jobs/3ba630d0-eb76-4848-9c61-357f6e46c00f/images/4a8225649a3cbeb7f904b5ee5777a5e966dc3a097566c0f9896e1fe756a03fbc.jpeg",
-        gallery: [
-            "https://images.unsplash.com/photo-1777457900943-7fd2f7c42529?crop=entropy&cs=srgb&fm=jpg&q=85&w=1400",
-            "https://static.prod-images.emergentagent.com/jobs/3ba630d0-eb76-4848-9c61-357f6e46c00f/images/4a8225649a3cbeb7f904b5ee5777a5e966dc3a097566c0f9896e1fe756a03fbc.jpeg",
-            "https://images.unsplash.com/photo-1773615098146-2341d1b72997?crop=entropy&cs=srgb&fm=jpg&q=85&w=1400",
-        ],
-        cardDescription: "An architecture-of-time study: mechanical macro detail and atmospheric smoke choreography, generated shot by shot.",
-        meta: {
-            role: "Direction, AI Generation, Edit",
-            timeline: "2-week self-initiated study",
-            status: "Speculative — not client work",
-            deliverables: "30s spot concept, macro stills",
-        },
-        overview:
-            "A cinematic product spot concept exploring watchmaking as architecture — gears as structure, smoke as weather — built entirely with generative multi-pass rendering.",
-        concept:
-            "The film treats a mechanical movement like a building at dawn: slow reveals, deep depth, smoke drifting across the balance wheel as if weather crossing a skyline.",
-        challenge:
-            "Mechanical detail is unforgiving — AI hallucinates gears and bridges easily. The goal was macro credibility across a 30-second structure without a single live-action frame.",
-        direction:
-            "Museum-lighting minimalism: cold steel tones against warm ember accents, symmetrical compositions and a sound design of ticks that behave like percussion.",
-        moodNotes: ["Macro horology photography", "Smoke & atmosphere studies", "Percussive sound design"],
-        workflow: [
-            { step: "01", title: "Horology Research", detail: "Built a reference library of movement macro photography to guide anatomy." },
-            { step: "02", title: "Macro Generation", detail: "Prompted for plausible gear trains and jewel bearings across multiple passes." },
-            { step: "03", title: "Smoke Simulation", detail: "Generated atmospheric plates and matched drift direction to the edit's rhythm." },
-            { step: "04", title: "Percussive Edit", detail: "Cut on tick accents; every shot change lands on the mechanical beat." },
-            { step: "05", title: "Finishing", detail: "Contrast-first grade, subtle anamorphic flare, film grain overlay." },
-        ],
-        tools: ["Veo", "Kling AI", "Claude Code", "DaVinci Resolve"],
-        contribution:
-            "A fully self-initiated demonstration of AI cinematic production for hard-surface products, produced to explore where generative tools still break — and how to hide it.",
-        takeaways: [
-            "Mechanical anatomy needs reference-locking before generation",
+            "Mechanical anatomy must be reference-locked before generation",
             "Sound design carries perceived production value",
             "Symmetry is the fastest route to 'expensive'",
         ],
         video: null,
     },
     {
-        slug: "skincare-campaign",
-        title: "SKINCARE CAMPAIGN",
-        category: "Beauty / AI Product Creative",
-        year: "2024",
+        type: "ai-commercial",
+        slug: "gild-and-glaze-glow-refined",
+        title: "GILD & GLAZE — GLOW, REFINED",
+        category: "AI Commercial / Skincare & Beauty",
+        year: "2025",
         badge: "Self-initiated concept",
-        thumb: "https://static.prod-images.emergentagent.com/jobs/3ba630d0-eb76-4848-9c61-357f6e46c00f/images/92a19ced434b7996bf058fa715a650ddf9b89eb27e47550ce445114e36dc6531.jpeg",
-        hero: "https://static.prod-images.emergentagent.com/jobs/3ba630d0-eb76-4848-9c61-357f6e46c00f/images/92a19ced434b7996bf058fa715a650ddf9b89eb27e47550ce445114e36dc6531.jpeg",
-        gallery: [
-            "https://images.unsplash.com/photo-1779556507342-7951f64a3b86?crop=entropy&cs=srgb&fm=jpg&q=85&w=1400",
-            "https://static.prod-images.emergentagent.com/jobs/3ba630d0-eb76-4848-9c61-357f6e46c00f/images/92a19ced434b7996bf058fa715a650ddf9b89eb27e47550ce445114e36dc6531.jpeg",
-            "https://images.unsplash.com/photo-1773011094509-ba777601b582?crop=entropy&cs=srgb&fm=jpg&q=85&w=1400",
-        ],
-        cardDescription: "Moisture physics and botanical still-life: ethereal droplets, mineral micro-textures and tactile glass packaging.",
+        thumb: null,
+        hero: null,
+        gallery: [],
+        cardDescription: "A skincare commercial built on moisture physics — droplets, textures and packaging rendered generatively with a refined, warm palette.",
         meta: {
-            role: "Creative Direction, AI Imagery",
-            timeline: "10-day self-initiated study",
-            status: "Speculative — not client work",
-            deliverables: "Campaign stills, texture library",
+            role: "Creative Direction, AI Production, Edit",
+            timeline: "Self-initiated production",
+            status: "Speculative concept — fictional brand",
+            deliverables: "Hero commercial, vertical cutdowns, stills",
         },
         overview:
-            "A beauty campaign study testing whether generative imagery can capture the tactile vocabulary of modern skincare — droplet physics, botanicals and packaging that feels touchable.",
+            "GILD & GLAZE is a fictional skincare brand and a beauty-category study: can generative production capture the tactile vocabulary of modern skincare — droplet physics, botanicals and packaging that feels touchable?",
         concept:
-            "Hydration rendered as an event. Every frame freezes a moment of moisture — a droplet mid-fall, a ripple in serum — so the product feels like the source of the physics around it.",
+            "Glow, Refined freezes hydration at its most tactile: every frame a moment of moisture — a droplet mid-fall, a ripple in serum — around packaging that stays consistent across the set.",
         challenge:
-            "Liquid behaviour is where AI most often lies. The objective was droplets with believable surface tension, refraction and weight — plus packaging consistent enough to sit across a campaign set.",
+            "Believable liquid behaviour and locked packaging geometry across every shot, without slipping into the over-polished look typical of AI beauty imagery.",
         direction:
-            "Clean botanical minimalism against deep shadow: glass, water and leaf, lit soft and warm. A calm counterpoint to the louder beauty-feed aesthetic.",
-        moodNotes: ["Macro droplet physics", "Botanical still-life", "Soft warm gradient lighting"],
+            "Glass, water and botanicals against deep shadow; soft warm light as the campaign's signature and calm as its energy.",
+        moodNotes: [],
         workflow: [
-            { step: "01", title: "Texture Library", detail: "Generated a library of droplet, ripple and condensation plates for reuse." },
-            { step: "02", title: "Packaging Consistency", detail: "Fixed form, material and label geometry across the set with locked references." },
-            { step: "03", title: "Hero Compositions", detail: "Built hero stills around single moments of moisture physics." },
-            { step: "04", title: "Botanical Integration", detail: "Silhouetted foliage layered into shadow for depth without noise." },
-            { step: "05", title: "Campaign Cutdowns", detail: "Adapted heroes to feed, story and e-commerce crops." },
+            { step: "01", title: "Texture Library", detail: "Droplet, ripple and condensation plates generated for reuse across the set." },
+            { step: "02", title: "Packaging Consistency", detail: "Form, material and label geometry locked across all shots." },
+            { step: "03", title: "Hero Compositions", detail: "Single moments of moisture physics staged as the campaign's hero frames." },
+            { step: "04", title: "Edit & Delivery", detail: "Calm, slow-build edit; cutdowns adapted for vertical feed placements." },
         ],
-        tools: ["Midjourney v6.1", "Runway Gen-3", "Canva", "Topaz Video AI"],
+        tools: ["Midjourney v6.1", "Runway", "CapCut", "Topaz Video AI"],
         contribution:
-            "Produced end-to-end as a personal beauty-category study — the full campaign visual language was generated, graded and packaged with zero photography.",
+            "Produced end-to-end as a personal beauty-category study — full campaign visual language generated, graded and packaged with zero photography.",
         takeaways: [
             "Physics accuracy is a prompt-vocabulary problem",
             "Lock packaging geometry before generating scenes",
-            "A texture library compounds across every future project",
+            "A texture library compounds across future projects",
         ],
         video: null,
     },
     {
-        slug: "ugc-social-content",
-        title: "UGC & SOCIAL CONTENT",
-        category: "Social Media / Short-form Video",
-        year: "2024",
-        badge: "Experimental pipeline",
-        thumb: "https://static.prod-images.emergentagent.com/jobs/3ba630d0-eb76-4848-9c61-357f6e46c00f/images/49958d63310f1b538b59375e153f444b96aecc7bbefd34a5b132372330ca3c05.jpeg",
-        hero: "https://static.prod-images.emergentagent.com/jobs/3ba630d0-eb76-4848-9c61-357f6e46c00f/images/49958d63310f1b538b59375e153f444b96aecc7bbefd34a5b132372330ca3c05.jpeg",
-        gallery: [
-            "https://images.unsplash.com/photo-1639323252699-23cd48cccea6?crop=entropy&cs=srgb&fm=jpg&q=85&w=1400",
-            "https://static.prod-images.emergentagent.com/jobs/3ba630d0-eb76-4848-9c61-357f6e46c00f/images/49958d63310f1b538b59375e153f444b96aecc7bbefd34a5b132372330ca3c05.jpeg",
-            "https://images.unsplash.com/photo-1673539554001-8c1a1fae1694?crop=entropy&cs=srgb&fm=jpg&q=85&w=1400",
-        ],
-        cardDescription: "A 9:16 short-form creative pipeline: hook sequencing, kinetic captions and algorithm-paced editing.",
+        type: "ai-commercial",
+        slug: "embera-coffee",
+        title: "EMBERA COFFEE",
+        category: "AI Commercial / Food & Beverage",
+        year: "2025",
+        badge: "Self-initiated concept",
+        thumb: null,
+        hero: null,
+        gallery: [],
+        cardDescription: "A coffee brand commercial celebrating craft and warmth — steam, texture and slow pours generated as cinematic product storytelling.",
         meta: {
-            role: "Strategy, Production, Edit",
-            timeline: "Ongoing personal pipeline",
-            status: "Experimental — framework demo",
-            deliverables: "Vertical ad concepts, hook library, caption system",
+            role: "Concept, AI Production, Edit",
+            timeline: "Self-initiated production",
+            status: "Speculative concept — fictional brand",
+            deliverables: "Hero commercial, social cutdowns, stills",
         },
         overview:
-            "An experimental framework for short-form advertising: a repeatable pipeline that takes a product idea from hook research to finished vertical cuts, optimised for retention rather than polish.",
+            "EMBERA is a fictional coffee brand and a food-and-beverage study in warmth: macro pours, rising steam and tactile roast textures, all generated — no studio, no props, no camera.",
         concept:
-            "Treat the first two seconds as the whole brief. The framework sequences hooks — visual, textual and sonic — before any footage is generated, then builds the edit around the strongest pattern.",
+            "Embera frames coffee as ritual: slow pours, drifting steam and warm practical light, cut to a rhythm that builds like a morning.",
         challenge:
-            "Short-form demands volume without losing voice. The objective was a pipeline that produces consistent, on-brand vertical content fast enough to keep pace with a feed calendar.",
+            "Liquid dynamics and steam behaviour — keeping pours physically honest while holding the brand's warm, roasted palette across every shot.",
         direction:
-            "Native-to-platform energy: handheld textures, kinetic captions and hard cuts — deliberately less 'cinematic', more 'inevitable scroll-stopping'.",
-        moodNotes: ["Neon creator-studio lighting", "Kinetic caption typography", "Hard-cut pacing"],
+            "Warm amber key light, deep roasted browns and close tactile macro work: comfort rendered cinematically.",
+        moodNotes: [],
         workflow: [
-            { step: "01", title: "Hook Research", detail: "Pattern-mined opening frames across the niche into a hook library." },
-            { step: "02", title: "Script & Storyboard", detail: "Two-second beats scripted before any production begins." },
-            { step: "03", title: "Vertical Generation", detail: "9:16-first AI generation with platform-native framing." },
-            { step: "04", title: "Kinetic Assembly", detail: "Captions, sound and cuts assembled in CapCut with a reusable template." },
-            { step: "05", title: "Batch Export", detail: "Multi-platform variants exported in a single automated pass." },
+            { step: "01", title: "Ritual Research", detail: "Reference plates of specialty-coffee pours, steam and texture." },
+            { step: "02", title: "Look Development", detail: "Amber-brown palette and practical-light language locked early." },
+            { step: "03", title: "Motion Generation", detail: "Macro pour passes with physics-anchored prompting." },
+            { step: "04", title: "Edit & Grade", detail: "Slow-building cut; warm grade unified across diffusion outputs." },
         ],
-        tools: ["CapCut", "HeyGen", "ElevenLabs", "Kling AI", "Claude Code"],
+        tools: ["Kling AI", "Veo", "Midjourney v6.1", "CapCut"],
         contribution:
-            "A personal framework built and iterated on self-initiated content — demonstrating a system for volume short-form production, ready to be pointed at real briefs.",
+            "Concept, generation and edit produced end-to-end as a personal demonstration of AI food-and-beverage advertising.",
         takeaways: [
+            "Steam and liquid demand physics-first prompting",
+            "Warmth is a lighting decision before it is a grade",
+            "Macro intimacy sells craft categories",
+        ],
+        video: null,
+    },
+
+    // ── AI UGC COMMERCIALS (AI-generated personas — not real testimonials) ──
+    {
+        type: "ai-ugc",
+        slug: "soniq-earbuds-ugc",
+        title: "SONIQ — EARBUDS UGC",
+        category: "AI UGC Commercial / Audio",
+        year: "2025",
+        badge: "AI-generated UGC",
+        thumb: null,
+        hero: null,
+        gallery: [],
+        cardDescription: "A short-form earbuds ad in UGC style — native vertical framing, creator energy and hook-first pacing, produced entirely with AI.",
+        meta: {
+            role: "Script, AI Production, Edit",
+            timeline: "Self-initiated production",
+            status: "AI-generated demonstration — fictional brand",
+            deliverables: "Vertical UGC commercial, hook variants",
+        },
+        overview:
+            "SONIQ is a vertical UGC-style commercial for a fictional earbuds brand, built to test how convincing an AI-generated creator ad can look in a real feed.",
+        concept:
+            "A creator unboxes, tests and reacts — but every face, voice and reaction is AI-generated, sequenced around a three-beat hook structure: hook, demonstration, payoff.",
+        challenge:
+            "Maintaining a consistent, natural on-camera persona and believable product handling across vertical AI shots.",
+        direction:
+            "Native phone-camera energy: handheld framing, kinetic captions and fast hook-to-payoff pacing that feels at home in the feed.",
+        moodNotes: [],
+        workflow: [
+            { step: "01", title: "Hook Script", detail: "Three-beat structure scripted before any generation." },
+            { step: "02", title: "Persona Consistency", detail: "Creator identity reference-locked across all shots." },
+            { step: "03", title: "Vertical Generation", detail: "9:16-first AI generation with platform-native framing." },
+            { step: "04", title: "Kinetic Assembly", detail: "Captions, voice and cuts assembled in a reusable vertical template." },
+        ],
+        tools: ["HeyGen", "Kling AI", "ElevenLabs", "CapCut"],
+        contribution:
+            "Scripted, generated and edited end-to-end as a personal exploration of AI-produced UGC advertising.",
+        takeaways: [
+            "AI UGC lives or dies on persona consistency",
             "Hooks are strategy, not decoration",
-            "Templates are what make volume sustainable",
-            "9:16-first framing beats cropped 16:9 every time",
+            "Vertical-first framing beats cropped 16:9 every time",
+        ],
+        video: null,
+    },
+    {
+        type: "ai-ugc",
+        slug: "aurel-perfume-ugc",
+        title: "AUREL — PERFUME UNBOXING UGC",
+        category: "AI UGC Commercial / Fragrance",
+        year: "2025",
+        badge: "AI-generated UGC",
+        thumb: null,
+        hero: null,
+        gallery: [],
+        cardDescription: "A luxury perfume unboxing in UGC style — unboxing ritual, tactile close-ups and reaction beats, all AI-generated.",
+        meta: {
+            role: "Script, AI Production, Edit",
+            timeline: "Self-initiated production",
+            status: "AI-generated demonstration — fictional brand",
+            deliverables: "Vertical unboxing commercial, stills",
+        },
+        overview:
+            "AUREL is a fictional fragrance house and a UGC-format study: the unboxing ritual as short-form theatre, produced entirely with generative tools.",
+        concept:
+            "The unboxing as ceremony: tissue, glass and light in tight macro, paced like a creator reel with a luxury accent and a clear reaction beat.",
+        challenge:
+            "Material realism — glass refraction, paper texture and seal details — while keeping the on-camera persona consistent shot to shot.",
+        direction:
+            "Warm, tactile and unhurried: macro-first framing and a pace that lets the ritual carry the luxury.",
+        moodNotes: [],
+        workflow: [
+            { step: "01", title: "Ritual Board", detail: "Unboxing beat map: seal, reveal, first scent, reaction." },
+            { step: "02", title: "Material Passes", detail: "Glass and paper textures reference-locked for realism." },
+            { step: "03", title: "Persona Generation", detail: "Consistent creator identity across every vertical shot." },
+            { step: "04", title: "Assembly", detail: "Reaction-beat edit with kinetic captions and sound design." },
+        ],
+        tools: ["HeyGen", "Midjourney v6.1", "Kling AI", "CapCut"],
+        contribution:
+            "Scripted, generated and edited end-to-end as a personal exploration of luxury unboxing in an AI UGC format.",
+        takeaways: [
+            "Tactile macro detail sells luxury in vertical video",
+            "Ritual structure gives unboxings a narrative spine",
+            "Consistency locks matter most in persona-led formats",
+        ],
+        video: null,
+    },
+    {
+        type: "ai-ugc",
+        slug: "glow-theory-vitamin-c-ugc",
+        title: "GLOW THEORY — VITAMIN C SERUM UGC",
+        category: "AI UGC Commercial / Skincare",
+        year: "2025",
+        badge: "AI-generated UGC",
+        thumb: null,
+        hero: null,
+        gallery: [],
+        cardDescription: "A vitamin C serum UGC ad — skin textures, droplet macros and a results-style narrative structure, generated with AI.",
+        meta: {
+            role: "Script, AI Production, Edit",
+            timeline: "Self-initiated production",
+            status: "AI-generated demonstration — fictional brand",
+            deliverables: "Vertical UGC commercial, hook variants",
+        },
+        overview:
+            "GLOW THEORY is a fictional skincare brand and a UGC-format study: a results-style serum ad built like a creator review, with every element generated.",
+        concept:
+            "Structured like a creator review: hook, application macro, texture payoff and a closing invitation — nothing filmed, everything generated.",
+        challenge:
+            "Skin realism and serum physics without crossing into uncanny territory, across a full results-style structure.",
+        direction:
+            "Clean, bright and close: honest textures and confident captions rather than heavy grading.",
+        moodNotes: [],
+        workflow: [
+            { step: "01", title: "Review Structure", detail: "Hook-application-payoff beat map scripted first." },
+            { step: "02", title: "Texture Passes", detail: "Skin and serum macro plates generated and curated." },
+            { step: "03", title: "Persona Generation", detail: "Consistent presenter identity locked across shots." },
+            { step: "04", title: "Assembly", detail: "Fast vertical edit with kinetic captions and clean sound." },
+        ],
+        tools: ["Kling AI", "HeyGen", "Midjourney v6.1", "CapCut"],
+        contribution:
+            "Scripted, generated and edited end-to-end as a personal exploration of AI-produced skincare UGC.",
+        takeaways: [
+            "Review-style structure transfers naturally to AI UGC",
+            "Texture curation is half the edit",
+            "Restraint keeps skin realism out of the uncanny valley",
+        ],
+        video: null,
+    },
+
+    // ── CLIENT PROJECTS ────────────────────────────────────────
+    {
+        type: "client",
+        slug: "pk-tax-classes",
+        title: "PK TAX CLASSES",
+        category: "Client Project / Coaching Institute Advertisement",
+        year: "2025",
+        badge: "Client project",
+        thumb: null,
+        hero: null,
+        gallery: [],
+        cardDescription: "A promotional advertisement created for PK Tax Classes, a coaching institute, introducing its programmes to prospective students.",
+        meta: {
+            role: "Video Production, Edit",
+            timeline: "Client commission",
+            status: "Client project",
+            deliverables: "Promotional advertisement",
+        },
+        overview:
+            "A promotional advertisement produced for PK Tax Classes, a coaching institute — presenting the institute's offering clearly and confidently to prospective students.",
+        concept:
+            "A trust-first structure: introduce the institute, show the learning environment and close with a clear invitation to enrol.",
+        challenge:
+            "Communicating a coaching institute's value quickly and credibly within a short promotional format.",
+        direction:
+            "Clean, professional and approachable — organised framing and clear messaging over heavy stylisation.",
+        moodNotes: [],
+        workflow: [
+            { step: "01", title: "Brief & Planning", detail: "Aligned with the institute on audience, message and format." },
+            { step: "02", title: "Production", detail: "Filmed the institute's spaces, teaching and student context." },
+            { step: "03", title: "Edit", detail: "Structured the story: introduction, environment, invitation." },
+            { step: "04", title: "Delivery", detail: "Final advertisement delivered in the formats the client needed." },
+        ],
+        tools: ["Videography", "Editing"],
+        contribution:
+            "End-to-end production of the advertisement — planning, filming and editing the final promotional video for the institute.",
+        takeaways: [
+            "Clear messaging beats heavy stylisation in education marketing",
+            "Real environments build trust faster than graphics",
+            "A single call to action keeps a promo honest and effective",
+        ],
+        video: null,
+    },
+    {
+        type: "client",
+        slug: "physiotherapy-clinic",
+        title: "PHYSIOTHERAPY CLINIC",
+        category: "Client Project / Promotional Video — Polish-Language Campaign",
+        year: "2025",
+        badge: "Client project",
+        thumb: null,
+        hero: null,
+        gallery: [],
+        cardDescription: "A promotional video for a physiotherapy clinic in Poland — a Polish-language campaign introducing the clinic's care and services.",
+        meta: {
+            role: "Video Production, Edit",
+            timeline: "Client commission — Poland",
+            status: "Client project",
+            deliverables: "Promotional video (Polish-language campaign)",
+        },
+        overview:
+            "A promotional video produced for a physiotherapy clinic client in Poland, delivered as a Polish-language campaign to introduce the clinic and its approach to care.",
+        concept:
+            "A calm, human-centred introduction: the clinic space, practitioners at work and a reassuring close that invites viewers to book a visit.",
+        challenge:
+            "Making healthcare feel personal and trustworthy in a short promotional format, with all messaging delivered naturally in Polish.",
+        direction:
+            "Warm, clean and reassuring — soft light, unhurried pacing and clear on-screen messaging.",
+        moodNotes: [],
+        workflow: [
+            { step: "01", title: "Brief & Planning", detail: "Shaped the message with the clinic for a Polish-speaking audience." },
+            { step: "02", title: "Production", detail: "Filmed the clinic space, treatments and practitioner interactions." },
+            { step: "03", title: "Edit", detail: "Calm, reassuring cut with Polish-language messaging throughout." },
+            { step: "04", title: "Delivery", detail: "Final campaign video delivered for the clinic's channels." },
+        ],
+        tools: ["Videography", "Editing"],
+        contribution:
+            "End-to-end production of the promotional video — planning, filming and editing the final Polish-language campaign piece.",
+        takeaways: [
+            "Health advertising earns trust through calm, not volume",
+            "Practitioners at work are the strongest visuals a clinic has",
+            "Native-language messaging is non-negotiable for local campaigns",
+        ],
+        video: null,
+    },
+
+    // ── PERSONAL BRANDING ──────────────────────────────────────
+    {
+        type: "personal",
+        slug: "sameep-personal-introduction",
+        title: "SAMEEP — PERSONAL INTRODUCTION VIDEO",
+        category: "Personal Branding / Introduction Film",
+        year: "2025",
+        badge: "Personal project",
+        thumb: null,
+        hero: null,
+        gallery: [],
+        cardDescription: "A personal introduction film for my own brand — who I am, how I work and the creative practice behind SAMEEP STUDIO.",
+        meta: {
+            role: "Script, Production, Edit",
+            timeline: "Personal project",
+            status: "Self-initiated",
+            deliverables: "Personal introduction film",
+        },
+        overview:
+            "A short introduction film for my personal brand: a direct-to-camera piece introducing who I am, the work I do and the studio practice behind SAMEEP STUDIO.",
+        concept:
+            "Speak directly and keep it honest: a tight script, one location and a structure that moves from background to craft to ambition.",
+        challenge:
+            "Saying something real in under two minutes — personality without padding.",
+        direction:
+            "Minimal setup, confident framing and natural delivery; the edit stays out of the way of the message.",
+        moodNotes: [],
+        workflow: [
+            { step: "01", title: "Script", detail: "A tight, spoken-in-my-own-voice structure: who, what, why." },
+            { step: "02", title: "Production", detail: "Simple setup, one location, direct-to-camera delivery." },
+            { step: "03", title: "Edit", detail: "Clean cut with restrained graphics and clear pacing." },
+            { step: "04", title: "Delivery", detail: "Master versions prepared for site, LinkedIn and pitch use." },
+        ],
+        tools: ["Videography", "Editing"],
+        contribution:
+            "Everything — script, on-camera delivery, filming and edit — produced myself as the cornerstone of my personal branding.",
+        takeaways: [
+            "Clarity of voice beats production gloss in intro films",
+            "One honest minute outperforms three rehearsed ones",
+            "Personal branding assets should be reusable everywhere",
+        ],
+        video: null,
+    },
+
+    // ── COMPANY PROJECT ────────────────────────────────────────
+    {
+        type: "company",
+        slug: "company-brand-film",
+        title: "COMPANY BRAND FILM",
+        category: "Company Project / Storytelling & Video Production",
+        year: "2025",
+        badge: "Company project",
+        thumb: null,
+        hero: null,
+        gallery: [],
+        cardDescription: "An in-house brand film for my company — a storytelling piece introducing the organisation through video production craft.",
+        meta: {
+            role: "Storytelling, Video Production",
+            timeline: "In-house company project",
+            status: "In-house company project",
+            deliverables: "Company brand film",
+        },
+        overview:
+            "A brand film produced as an in-house company project — a storytelling piece that introduces the organisation, its culture and its work through video.",
+        concept:
+            "A narrative arc for the organisation: where it started, the people behind the work and the value it delivers — told visually rather than told at people.",
+        challenge:
+            "Capturing an organisation's character honestly on film, balancing brand voice with genuine storytelling.",
+        direction:
+            "Documentary-rooted: real people, natural light and an editorial structure that builds trust as it moves.",
+        moodNotes: [],
+        workflow: [
+            { step: "01", title: "Story Development", detail: "Shaped the organisation's narrative arc and interview themes." },
+            { step: "02", title: "Production", detail: "Filmed the people, spaces and moments that carry the story." },
+            { step: "03", title: "Edit", detail: "Built the narrative in the cut: origin, people, value." },
+            { step: "04", title: "Delivery", detail: "Final brand film delivered for internal and external use." },
+        ],
+        tools: ["Videography", "Editing"],
+        contribution:
+            "Handled storytelling and video production for the film — from concept and scripting through filming and the final edit.",
+        takeaways: [
+            "People make the strongest brand-film narrators",
+            "Story structure first, footage second",
+            "Honesty scales better than polish in brand storytelling",
         ],
         video: null,
     },

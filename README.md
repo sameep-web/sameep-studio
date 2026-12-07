@@ -35,7 +35,7 @@ frontend/src/data/site.js
 - About bio, practice areas and the tools list
 - Contact channels — **replace every placeholder (`your.email@example.com`, `yourhandle`) with your real profiles before sharing the site**
 
-## Projects & Case Studies
+## Projects, Categories & Case Studies
 
 All projects and case-study content live in:
 
@@ -43,17 +43,44 @@ All projects and case-study content live in:
 frontend/src/data/projects.js
 ```
 
-Each project object supports: `slug, title, category, year, badge, thumb, hero, gallery[], meta, overview, concept, challenge, direction, moodNotes[], workflow[], tools[], contribution, takeaways[], video`.
+Each project has a **type** that powers the "Selected Work" filter bar:
 
-**To add a project:** copy any existing block, change the `slug` (this becomes `#/work/your-slug`), fill the fields and save — the Selected Work grid and case-study page update automatically.
+```js
+export const workTypes = [
+    { id: "ai-commercial", label: "AI Commercials" },
+    { id: "ai-ugc", label: "AI UGC Commercials" },
+    { id: "client", label: "Client Projects" },
+    { id: "personal", label: "Personal Branding" },
+    { id: "company", label: "Company Project" },
+];
+```
 
-**Video embeds:** set the project's `video` field to an embed URL (e.g. a YouTube `https://www.youtube.com/embed/VIDEO_ID`) and the case study renders a full player section automatically. Leave it `null` to show images only.
+To **add a project**, copy any block in `projects`, change the `slug` (becomes `#/work/your-slug`), set `type`, `title`, `category`, `year`, `badge`, the copy fields and the media fields — the grid, filters and case-study page update automatically. Titles, descriptions and categories are all plain text in this one file.
 
-## Replacing Images & Videos
+### Video media (the important part)
 
-- Every image URL in `site.js` and `projects.js` is a plain URL — swap in your own hosted images, or drop files into `frontend/public/` and reference them (e.g. `my-shot.jpg` → works on GitHub Pages subpaths too when using `%PUBLIC_URL%`-style relative references or the repo root).
-- Recommended sizes: project thumbnails/hero ≥ 1600px wide, gallery stills ≥ 1200px wide, JPG (or WebP) under ~400 KB.
-- The current images are **AI-generated or stock placeholders** clearly labelled on the site — replace them with your real work.
+Every project's `video` field accepts three states:
+
+```js
+video: null                                        // shows a clear "VIDEO PLACEHOLDER" tile
+video: { kind: "file", src: "videos/veran.mp4",    // your uploaded film
+         poster: "videos/veran-poster.jpg" }       // preview thumbnail (recommended)
+video: { kind: "embed", src: "https://www.youtube.com/embed/VIDEO_ID",
+         poster: "https://.../thumbnail.jpg" }     // YouTube/Vimeo embed, click-to-play
+```
+
+- **Upload a film:** drop the file into `frontend/public/videos/` and reference it as `"videos/your-film.mp4"` (works locally and on GitHub Pages). Add a matching poster image — videos without a poster show the placeholder-style notice instead of a thumbnail.
+- **Embed:** use the platform's `/embed/` URL (YouTube: `https://www.youtube.com/embed/ID`). The iframe only loads after the viewer clicks play, so pages stay fast.
+- Click-to-play is built in: viewers see the poster with a play button; clicking starts playback.
+
+**AI UGC projects** (`type: "ai-ugc"`) automatically display a disclaimer on their case study: all persons, voices and testimonials are AI-generated demonstrations, not real customers. Keep this label on any UGC-style work.
+
+### Images
+
+- `thumb` — card thumbnail in the Selected Work grid (or `null` → branded "awaiting media upload" tile)
+- `hero` — case-study hero image (used when the project has no video)
+- `gallery[]` + `moodNotes[]` — moodboard and visual gallery (or `[]` → an honest "coming soon" note)
+- Recommended sizes: thumbnails/hero ≥ 1600px wide, gallery stills ≥ 1200px wide, JPG/WebP under ~400 KB
 
 ## Deploy to GitHub Pages (free)
 
@@ -88,5 +115,5 @@ The site uses **HashRouter** (`#/work/...` routes), so deep links and refreshes 
 ## Notes
 
 - Animations respect `prefers-reduced-motion` (loader, smooth scroll, marquee and parallax are disabled automatically).
-- All projects are labelled as self-initiated / speculative demonstration concepts — no clients, testimonials, awards or metrics are claimed anywhere.
+- Video files in `public/videos/` ship with the build automatically; keep them reasonably compressed (H.264/AAC MP4, ~1080p) for fast loading.
 - Logo: `frontend/public/favicon.svg` (also used inline in the nav and footer).

@@ -1,18 +1,32 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowUpRight } from "lucide-react";
-import { Reveal } from "@/components/Reveal";
-import { projects } from "@/data/projects";
+import { AnimatePresence, motion } from "framer-motion";
+import { ArrowUpRight, Film } from "lucide-react";
+import { EASE, Reveal } from "@/components/Reveal";
+import { projects, workTypes } from "@/data/projects";
 import SectionHead from "@/components/SectionHead";
 
-const SPANS = [
+const PATTERN = [
     { span: "md:col-span-7", aspect: "aspect-[16/11]" },
-    { span: "md:col-span-5 md:mt-32", aspect: "aspect-[4/5] md:aspect-[4/4.4]" },
+    { span: "md:col-span-5 md:mt-32", aspect: "aspect-[4/5] md:aspect-[4/4.6]" },
     { span: "md:col-span-5", aspect: "aspect-[4/5]" },
     { span: "md:col-span-7 md:mt-32", aspect: "aspect-[16/11]" },
     { span: "md:col-span-12", aspect: "aspect-[16/10] md:aspect-[21/8]" },
 ];
 
+const CardPlaceholder = () => (
+    <div className="absolute inset-0 flex flex-col items-center justify-center gap-2.5 p-6 text-center">
+        <div className="absolute inset-3 border border-dashed border-linebright/60" />
+        <Film className="w-6 h-6 text-ember" />
+        <p className="font-mono text-[9px] uppercase tracking-[0.22em] text-bone/80">Video placeholder</p>
+        <p className="font-mono text-[8px] uppercase tracking-[0.18em] text-ash/70">Awaiting media upload</p>
+    </div>
+);
+
 export default function SelectedWork() {
+    const [filter, setFilter] = useState("all");
+    const visible = projects.filter((p) => filter === "all" || p.type === filter);
+
     return (
         <section id="work" className="py-24 md:py-36 scroll-mt-20">
             <div className="container-x">
@@ -20,59 +34,108 @@ export default function SelectedWork() {
                     testid="selected-work-heading"
                     eyebrow="Selected Work 01"
                     title="SELECTED WORK"
-                    desc="A selection of visual experiments, commercial concepts and creative productions."
+                    desc="AI commercials, UGC experiments, client productions and personal work — one practice, every discipline."
                 />
 
                 <Reveal>
-                    <p className="flex items-start gap-3 mb-14 md:mb-20 max-w-xl font-mono text-[10px] md:text-[11px] uppercase tracking-[0.18em] leading-relaxed text-ash border border-line bg-coal/60 px-5 py-4">
+                    <div className="flex flex-wrap gap-2.5 mb-10" role="group" aria-label="Project category filters">
+                        {[{ id: "all", label: "All Work" }, ...workTypes].map((f) => {
+                            const isActive = filter === f.id;
+                            const count = f.id === "all" ? projects.length : projects.filter((p) => p.type === f.id).length;
+                            return (
+                                <button
+                                    key={f.id}
+                                    data-testid={`work-filter-${f.id}`}
+                                    onClick={() => setFilter(f.id)}
+                                    aria-pressed={isActive}
+                                    className={`font-mono text-[10px] md:text-[11px] uppercase tracking-[0.18em] px-4 py-2.5 border transition-all duration-300 ${
+                                        isActive
+                                            ? "border-ember text-ember bg-ember/10"
+                                            : "border-line text-ash hover:text-bone hover:border-linebright"
+                                    }`}
+                                >
+                                    {f.label}
+                                    <span className="ml-2 text-ash/60">{count}</span>
+                                </button>
+                            );
+                        })}
+                    </div>
+                </Reveal>
+
+                <Reveal>
+                    <p className="flex items-start gap-3 mb-14 md:mb-20 max-w-2xl font-mono text-[10px] md:text-[11px] uppercase tracking-[0.16em] leading-relaxed text-ash border border-line bg-coal/60 px-5 py-4">
                         <span className="size-1.5 rounded-full bg-ember shrink-0 mt-1 animate-pulse-dot" />
-                        All projects are self-initiated demonstration concepts with placeholder media — not client work.
+                        Client & company projects are real productions. AI UGC films use AI-generated personas and voices —
+                        not genuine customer testimonials. Tiles marked "video placeholder" are awaiting final media upload.
                     </p>
                 </Reveal>
 
-                <div className="grid md:grid-cols-12 gap-x-6 gap-y-16 md:gap-y-8">
-                    {projects.map((p, i) => (
-                        <Reveal key={p.slug} className={`col-span-1 ${SPANS[i].span}`} delay={0.05 * (i % 2)}>
-                            <Link
-                                to={`/work/${p.slug}`}
-                                data-testid={`project-card-${p.slug}`}
-                                className="group block"
-                                aria-label={`View case study: ${p.title}`}
-                            >
-                                <div className={`relative overflow-hidden border border-line bg-surface ${SPANS[i].aspect}`}>
-                                    <img
-                                        src={p.thumb}
-                                        alt={`${p.title} — ${p.category} placeholder visual`}
-                                        loading="lazy"
-                                        className="w-full h-full object-cover transition-transform duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.06]"
-                                    />
-                                    <div className="absolute inset-0 bg-gradient-to-t from-ink/60 via-transparent to-ink/10 opacity-70 group-hover:opacity-90 transition-opacity duration-500" />
-                                    <span className="absolute top-4 left-4 font-mono text-[9px] uppercase tracking-[0.2em] text-bone/90 bg-ink/60 backdrop-blur border border-linebright/60 px-3 py-1.5">
-                                        {p.badge}
-                                    </span>
-                                    <span className="absolute bottom-5 right-5 size-12 rounded-full border border-bone/30 bg-ink/50 backdrop-blur flex items-center justify-center opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-500">
-                                        <ArrowUpRight className="w-5 h-5 text-bone" />
-                                    </span>
-                                    <span className="absolute bottom-5 left-5 font-mono text-[10px] tracking-[0.2em] text-bone/70">
-                                        0{i + 1}
-                                    </span>
-                                </div>
-                                <div className="flex items-start justify-between gap-6 mt-5">
-                                    <div>
-                                        <h3 className="font-grotesk font-semibold tracking-tight text-xl md:text-2xl group-hover:text-ember transition-colors duration-300">
-                                            {p.title}
-                                        </h3>
-                                        <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-ash mt-2">{p.category}</p>
-                                        <p className="text-sm text-ash mt-3 max-w-md leading-relaxed hidden md:block">
-                                            {p.cardDescription}
-                                        </p>
-                                    </div>
-                                    <span className="font-mono text-xs text-ash shrink-0 mt-1.5">{p.year}</span>
-                                </div>
-                            </Link>
-                        </Reveal>
-                    ))}
-                </div>
+                <motion.div layout className="grid md:grid-cols-12 gap-x-6 gap-y-16 md:gap-y-8">
+                    <AnimatePresence mode="popLayout">
+                        {visible.map((p, i) => {
+                            const L = PATTERN[i % PATTERN.length];
+                            return (
+                                <motion.div
+                                    key={p.slug}
+                                    layout
+                                    initial={{ opacity: 0, y: 28 }}
+                                    whileInView={{ opacity: 1, y: 0 }}
+                                    viewport={{ once: true, amount: 0.1 }}
+                                    exit={{ opacity: 0, scale: 0.97 }}
+                                    transition={{ duration: 0.7, ease: EASE }}
+                                    className={`col-span-1 ${L.span}`}
+                                >
+                                    <Link
+                                        to={`/work/${p.slug}`}
+                                        data-testid={`project-card-${p.slug}`}
+                                        className="group block"
+                                        aria-label={`View case study: ${p.title}`}
+                                    >
+                                        <div className={`relative overflow-hidden border border-line bg-surface group-hover:border-linebright transition-colors duration-500 ${L.aspect}`}>
+                                            {p.thumb ? (
+                                                <img
+                                                    src={p.thumb}
+                                                    alt={`${p.title} — ${p.category}`}
+                                                    loading="lazy"
+                                                    className="w-full h-full object-cover transition-transform duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.06]"
+                                                />
+                                            ) : (
+                                                <CardPlaceholder />
+                                            )}
+                                            <div className="absolute inset-0 bg-gradient-to-t from-ink/60 via-transparent to-ink/10 opacity-70 group-hover:opacity-90 transition-opacity duration-500 pointer-events-none" />
+                                            <span className="absolute top-4 left-4 font-mono text-[9px] uppercase tracking-[0.2em] text-bone/90 bg-ink/60 backdrop-blur border border-linebright/60 px-3 py-1.5">
+                                                {p.badge}
+                                            </span>
+                                            {p.video?.src && (
+                                                <span className="absolute top-4 right-4 font-mono text-[9px] uppercase tracking-[0.2em] text-ink bg-ember px-3 py-1.5">
+                                                    Play film
+                                                </span>
+                                            )}
+                                            <span className="absolute bottom-5 right-5 size-12 rounded-full border border-bone/30 bg-ink/50 backdrop-blur flex items-center justify-center opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-500">
+                                                <ArrowUpRight className="w-5 h-5 text-bone" />
+                                            </span>
+                                            <span className="absolute bottom-5 left-5 font-mono text-[10px] tracking-[0.2em] text-bone/70">
+                                                0{projects.findIndex((x) => x.slug === p.slug) + 1}
+                                            </span>
+                                        </div>
+                                        <div className="flex items-start justify-between gap-6 mt-5">
+                                            <div>
+                                                <h3 className="font-grotesk font-semibold tracking-tight text-xl md:text-2xl group-hover:text-ember transition-colors duration-300">
+                                                    {p.title}
+                                                </h3>
+                                                <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-ash mt-2">{p.category}</p>
+                                                <p className="text-sm text-ash mt-3 max-w-md leading-relaxed hidden md:block">
+                                                    {p.cardDescription}
+                                                </p>
+                                            </div>
+                                            <span className="font-mono text-xs text-ash shrink-0 mt-1.5">{p.year}</span>
+                                        </div>
+                                    </Link>
+                                </motion.div>
+                            );
+                        })}
+                    </AnimatePresence>
+                </motion.div>
             </div>
         </section>
     );
