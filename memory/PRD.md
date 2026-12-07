@@ -23,6 +23,12 @@ Integrate the user's real portfolio projects while preserving the existing desig
 - Components: Navbar, Hero (masked reveal, parallax), Marquee, SelectedWork (filters + placeholder tiles), Services, CreativeLab, StrategyAutomation, About, Contact, Footer, Loader, SmoothScroll, Reveal, LogoMark, VideoPlayer/VideoPlaceholder
 - SEO meta + SVG favicon; lazy images; prefers-reduced-motion respected; production build passing
 
+## Update 4 (2026-12-07): Real contact details + service list
+- **Contact section**: replaced placeholder channels with real ones — Email (sameep212@gmail.com, mailto), LinkedIn (/in/sameep-67848b2b6), GitHub (sameep-web), Instagram (@_sameep____). Added recognizable lucide icons, click-to-open behavior (mailto for email, new tab for socials), removed the "placeholder" note and resume slot.
+- **Services list**: updated to reflect actual offerings — AI Video Production, Branding & Creative Direction, AI Product Photography, AI UGC Commercials, Brand Films & Video Production. Preserved layout and numbering.
+- **Video fixes**: PK Tax Classes and FLACKO re-encoded from HEVC (H.265, browser-unsupported) to H.264 + AAC, bundled in `public/videos/`. Both now play picture + audio reliably. 9 other films still on upload URLs.
+- Production build passes; all 4 contact links verified (mailto + 3 socials), services list renders with new offerings, videos still play.
+
 ## Update 3 (2026-12-07): All 11 videos integrated
 The user uploaded all 11 project films (across two batches). Each was identified by content inspection and wired into the correct project's `video` field with a public artifact URL (set via `xtools__set_asset_visibility`), so no placeholder tiles remain:
 - FLACKO (vertical), VÉRAN, GILD & GLAZE, EMBERA COFFEE
@@ -37,7 +43,7 @@ VideoPlayer shows first-frame previews (poster fallback) with click-to-play; Sel
 - Freelance clients seeking AI product & social content
 
 ## Backlog
-- P1: Real contact links + resume PDF in src/data/site.js (still placeholders)
+- P1: Stable video hosting — re-encode the remaining 9 HEVC films to H.264 and bundle them (2 done: FLACKO + PK Tax Classes)
 - P2: Custom poster thumbnails for the videos (currently first-frame previews)
 - P2: Custom domain + CNAME on GitHub Pages
 - P2: Per-page OG images; keyboard navigation on case studies
