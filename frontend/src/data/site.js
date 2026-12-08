@@ -96,6 +96,7 @@ export const site = {
             { name: "LinkedIn", value: "linkedin.com/in/sameep-67848b2b6", href: "https://www.linkedin.com/in/sameep-67848b2b6/", testid: "contact-link-linkedin", icon: "linkedin" },
             { name: "GitHub", value: "github.com/sameep-web", href: "https://github.com/sameep-web", testid: "contact-link-github", icon: "github" },
             { name: "Instagram", value: "instagram.com/_sameep____", href: "https://www.instagram.com/_sameep____", testid: "contact-link-instagram", icon: "instagram" },
+            { name: "Fiverr", value: "View My Fiverr Gig", href: "https://www.fiverr.com/s/1EbRRWK", testid: "contact-link-fiverr", icon: "fiverr", accent: "#1DBF73" },
         ],
     },
 };

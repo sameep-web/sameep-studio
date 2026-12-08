@@ -1,8 +1,8 @@
-import { ArrowUpRight, Mail, Linkedin, Github, Instagram } from "lucide-react";
+import { ArrowUpRight, Mail, Linkedin, Github, Instagram, ExternalLink } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
 import { site } from "@/data/site";
 
-const ICONS = { mail: Mail, linkedin: Linkedin, github: Github, instagram: Instagram };
+const ICONS = { mail: Mail, linkedin: Linkedin, github: Github, instagram: Instagram, fiverr: ExternalLink };
 
 export default function Contact() {
     const c = site.contact;
@@ -50,17 +50,42 @@ export default function Contact() {
                                     className="group flex items-center justify-between gap-6 border-b border-line py-6 md:py-8 px-2 md:px-6 -mx-2 md:-mx-6 hover:bg-coal/70 transition-colors duration-400"
                                 >
                                     <span className="flex items-center gap-5 md:gap-8 min-w-0">
-                                        <span className="hidden sm:flex size-11 rounded-full border border-linebright group-hover:border-ember items-center justify-center shrink-0 transition-colors duration-300">
-                                            <Icon className="w-4.5 h-4.5 text-ash group-hover:text-ember transition-colors duration-300" />
+                                        <span
+                                            className="hidden sm:flex size-11 rounded-full border items-center justify-center shrink-0 transition-colors duration-300"
+                                            style={{ borderColor: ch.accent || "currentColor" }}
+                                            onMouseEnter={(e) => (e.currentTarget.style.borderColor = ch.accent || "#FF6338")}
+                                            onMouseLeave={(e) => (e.currentTarget.style.borderColor = ch.accent || "currentColor")}
+                                        >
+                                            <Icon
+                                                className="w-4.5 h-4.5 transition-colors duration-300"
+                                                style={{ color: ch.accent || "#A5A5A5" }}
+                                                onMouseEnter={(e) => (e.currentTarget.style.color = ch.accent || "#FF6338")}
+                                                onMouseLeave={(e) => (e.currentTarget.style.color = ch.accent || "#A5A5A5")}
+                                            />
                                         </span>
                                         <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-ash w-20 shrink-0 hidden md:block">
                                             {ch.name}
                                         </span>
-                                        <span className="font-grotesk font-medium text-lg md:text-2xl tracking-tight text-bone group-hover:text-ember transition-colors duration-300 truncate">
+                                        <span
+                                            className="font-grotesk font-medium text-lg md:text-2xl tracking-tight text-bone transition-colors duration-300 truncate"
+                                            onMouseEnter={(e) => (e.currentTarget.style.color = ch.accent || "#FF6338")}
+                                            onMouseLeave={(e) => (e.currentTarget.style.color = "#F0EEE9")}
+                                        >
                                             {ch.value}
                                         </span>
                                     </span>
-                                    <ArrowUpRight className="w-5 h-5 text-ash group-hover:text-ember group-hover:translate-x-1 group-hover:-translate-y-1 transition-all duration-300 shrink-0" />
+                                    <ArrowUpRight
+                                        className="w-5 h-5 transition-all duration-300 shrink-0"
+                                        style={{ color: ch.accent || "#A5A5A5" }}
+                                        onMouseEnter={(e) => {
+                                            e.currentTarget.style.color = ch.accent || "#FF6338";
+                                            e.currentTarget.style.transform = "translate(4px, -4px)";
+                                        }}
+                                        onMouseLeave={(e) => {
+                                            e.currentTarget.style.color = ch.accent || "#A5A5A5";
+                                            e.currentTarget.style.transform = "translate(0, 0)";
+                                        }}
+                                    />
                                 </a>
                             );
                         })}
