@@ -60,6 +60,30 @@ export default function About() {
                         </Reveal>
 
                         <Reveal delay={0.08}>
+                            <a
+                                href={`${process.env.PUBLIC_URL || ""}/Sameep_Resume.pdf`}
+                                download="Sameep_Resume.pdf"
+                                data-testid="download-resume-button"
+                                className="group inline-flex items-center gap-3 border border-ember bg-ember/10 text-ember font-mono text-[11px] uppercase tracking-[0.18em] px-6 py-3.5 hover:bg-ember hover:text-ink transition-all duration-300"
+                            >
+                                <svg
+                                    className="w-4 h-4 transition-transform duration-300 group-hover:translate-y-0.5"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    viewBox="0 0 24 24"
+                                >
+                                    <path
+                                        strokeLinecap="round"
+                                        strokeLinejoin="round"
+                                        strokeWidth={2}
+                                        d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"
+                                    />
+                                </svg>
+                                Download Resume
+                            </a>
+                        </Reveal>
+
+                        <Reveal delay={0.12}>
                             <div className="border-t border-line pt-10">
                                 <h3 className="eyebrow mb-6">Education & Background</h3>
                                 <div className="flex items-start gap-4 border border-line bg-coal/40 px-5 py-5">
