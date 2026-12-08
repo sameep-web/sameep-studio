@@ -37,6 +37,11 @@
     body {
         @apply bg-ink text-bone font-inter antialiased;
         overflow-x: clip;
+        overflow-x: hidden; /* fallback for older browsers */
+    }
+    html {
+        overflow-x: clip;
+        overflow-x: hidden;
     }
     ::selection {
         background: #ff6338;

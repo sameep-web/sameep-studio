@@ -3,7 +3,7 @@ import { site } from "@/data/site";
 export default function Marquee() {
     const items = site.marquee;
     return (
-        <div className="border-y border-line bg-coal/50 py-6 overflow-hidden" aria-hidden="true">
+        <div className="border-y border-line bg-coal/50 py-6 overflow-hidden max-w-full" aria-hidden="true">
             <div className="flex w-max animate-marquee">
                 {[0, 1].map((copy) => (
                     <div key={copy} className="flex items-center shrink-0" aria-hidden={copy === 1}>
