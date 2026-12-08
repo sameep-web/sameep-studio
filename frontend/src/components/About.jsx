@@ -1,87 +1,125 @@
 import { Reveal } from "@/components/Reveal";
-import { aboutImage } from "@/data/projects";
 import { site } from "@/data/site";
+
+const toolkitCategories = [
+    {
+        title: "AI Video Production",
+        tools: ["Google Flow", "Veo", "Kling AI", "Runway"],
+    },
+    {
+        title: "Video Editing",
+        tools: ["CapCut", "DaVinci Resolve", "Clipchamp"],
+    },
+    {
+        title: "Design",
+        tools: ["Canva"],
+    },
+    {
+        title: "Audio & Voice Generation",
+        tools: ["ElevenLabs"],
+    },
+    {
+        title: "Development & Automation",
+        tools: ["Python", "Claude Code", "FFmpeg", "Ollama"],
+    },
+];
 
 export default function About() {
     const a = site.about;
     return (
         <section id="about" className="py-24 md:py-36 scroll-mt-20">
-            <div className="container-x grid md:grid-cols-12 gap-12 md:gap-10">
-                <div className="md:col-span-5">
-                    <div className="md:sticky md:top-28">
+            <div className="container-x">
+                <Reveal>
+                    <p className="eyebrow">{a.eyebrow} — 05</p>
+                </Reveal>
+                <Reveal delay={0.08}>
+                    <h2 className="font-grotesk font-bold tracking-tight leading-[0.95] text-5xl md:text-7xl mt-5 max-w-4xl">
+                        Behind the Studio<span className="text-ember">.</span>
+                    </h2>
+                </Reveal>
+                <Reveal delay={0.16}>
+                    <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-ash mt-6">{a.role}</p>
+                </Reveal>
+
+                <div className="mt-16 md:mt-20 grid md:grid-cols-12 gap-12 md:gap-16">
+                    {/* Left: Introduction, Education, Toolkit */}
+                    <div className="md:col-span-7 space-y-16">
                         <Reveal>
-                            <p className="eyebrow">{a.eyebrow} — 05</p>
-                        </Reveal>
-                        <Reveal delay={0.08}>
-                            <h2 className="font-grotesk font-bold tracking-tight leading-[0.95] text-5xl md:text-7xl mt-5">
-                                BEHIND THE CREATIVE WORK<span className="text-ember">.</span>
-                            </h2>
-                        </Reveal>
-                        <Reveal delay={0.16}>
-                            <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-ash mt-6">{a.role}</p>
-                        </Reveal>
-                        <Reveal delay={0.2}>
-                            <div className="relative overflow-hidden border border-line mt-10 group aspect-[4/5] md:aspect-[4/4.6]">
-                                <img
-                                    src={aboutImage}
-                                    alt="Night studio desk with laptop and warm lamp light — creative workspace"
-                                    loading="lazy"
-                                    className="w-full h-full object-cover transition-transform duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.05]"
-                                />
-                                <div className="absolute inset-0 bg-gradient-to-t from-ink/60 to-transparent" />
-                                <p className="absolute bottom-4 left-4 font-mono text-[9px] uppercase tracking-[0.2em] text-bone/80">
-                                    Placeholder — replace with your portrait
+                            <div className="space-y-6 text-lg md:text-xl leading-relaxed text-bone/95">
+                                <p>
+                                    I'm <span className="text-ember font-medium">Sameep</span>, an AI Creative Producer and
+                                    Visual Storyteller focused on creating cinematic advertisements, AI-powered UGC, brand
+                                    films and engaging digital content.
+                                </p>
+                                <p>
+                                    I combine creative thinking with emerging AI technologies to bring ideas to life. From
+                                    developing visual concepts to producing and editing the final output, I enjoy exploring
+                                    new creative possibilities through AI, design and technology.
                                 </p>
                             </div>
                         </Reveal>
-                    </div>
-                </div>
 
-                <div className="md:col-span-7">
-                    <Reveal>
-                        <p className="text-xl md:text-2xl leading-relaxed text-bone/95 font-grotesk font-medium">
-                            {a.intro}
-                        </p>
-                    </Reveal>
-                    <Reveal delay={0.08}>
-                        <p className="text-ash leading-relaxed mt-8 text-base md:text-lg">{a.intro2}</p>
-                    </Reveal>
-
-                    <Reveal delay={0.1}>
-                        <div className="mt-16 border-t border-line" data-testid="about-practice-areas">
-                            {a.areas.map((area, i) => (
-                                <div key={area.title} className="grid grid-cols-12 gap-4 py-6 border-b border-line group">
-                                    <span className="col-span-2 sm:col-span-1 font-mono text-xs text-ember pt-1">
-                                        0{i + 1}
-                                    </span>
-                                    <h3 className="col-span-10 sm:col-span-4 font-grotesk font-semibold text-base md:text-lg tracking-tight">
-                                        {area.title}
-                                    </h3>
-                                    <p className="col-span-12 sm:col-span-7 text-sm text-ash leading-relaxed sm:pl-4">
-                                        {area.detail}
+                        <Reveal delay={0.08}>
+                            <div className="border-t border-line pt-10">
+                                <h3 className="eyebrow mb-6">Education & Background</h3>
+                                <div className="flex items-start gap-4 border border-line bg-coal/40 px-5 py-5">
+                                    <span className="size-1.5 rounded-full bg-ember shrink-0 mt-2" />
+                                    <p className="text-bone/90 text-base md:text-lg font-medium">
+                                        B.Tech in Computer Science & Engineering
                                     </p>
                                 </div>
-                            ))}
-                        </div>
-                    </Reveal>
-
-                    <Reveal delay={0.12}>
-                        <div className="mt-16">
-                            <p className="eyebrow mb-8">Tools in rotation</p>
-                            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3" data-testid="about-tools">
-                                {a.tools.map((t) => (
-                                    <div
-                                        key={t.name}
-                                        className="border border-line bg-coal/60 px-4 py-4 hover:border-linebright transition-colors duration-300"
-                                    >
-                                        <p className="font-grotesk font-medium text-sm text-bone">{t.name}</p>
-                                        <p className="font-mono text-[9px] uppercase tracking-[0.18em] text-ash mt-1.5">{t.cat}</p>
-                                    </div>
-                                ))}
                             </div>
-                            <p className="text-xs text-ash/80 mt-5 italic">{a.toolsNote}</p>
-                        </div>
-                    </Reveal>
+                        </Reveal>
+
+                        <Reveal delay={0.1}>
+                            <div className="border-t border-line pt-10">
+                                <h3 className="eyebrow mb-8">Creative Toolkit</h3>
+                                <div className="space-y-8" data-testid="about-toolkit">
+                                    {toolkitCategories.map((cat) => (
+                                        <div key={cat.title}>
+                                            <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-ember mb-4">
+                                                {cat.title}
+                                            </p>
+                                            <div className="flex flex-wrap gap-2.5">
+                                                {cat.tools.map((tool) => (
+                                                    <span
+                                                        key={tool}
+                                                        className="font-mono text-[10px] md:text-[11px] uppercase tracking-[0.16em] text-bone/85 border border-linebright bg-coal/60 px-4 py-2.5 hover:border-ember transition-colors duration-300"
+                                                    >
+                                                        {tool}
+                                                    </span>
+                                                ))}
+                                            </div>
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
+                        </Reveal>
+                    </div>
+
+                    {/* Right: Personal Photograph */}
+                    <div className="md:col-span-5">
+                        <Reveal delay={0.12}>
+                            <div className="relative border border-line overflow-hidden group" data-testid="about-photo">
+                                <div className="aspect-[3/4] md:aspect-[3/4] lg:aspect-[4/5] overflow-hidden">
+                                    <img
+                                        src="https://customer-assets-agu9un31.emergentagent.net/job_sameep-creative--6mekvs3a/artifacts/2d0827480d3ab456_IMG_3483%20%281%29.webp"
+                                        alt="Sameep — AI Creative Producer & Visual Storyteller"
+                                        className="w-full h-full object-cover object-top transition-transform duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
+                                    />
+                                </div>
+                                <div className="absolute inset-0 bg-gradient-to-t from-ink/70 via-transparent to-transparent opacity-80" />
+                                <div className="absolute bottom-0 inset-x-0 p-6">
+                                    <p className="font-grotesk font-semibold text-lg md:text-xl text-bone tracking-tight">
+                                        Sameep
+                                    </p>
+                                    <p className="font-mono text-[9px] uppercase tracking-[0.22em] text-ash mt-1">
+                                        AI Creative Producer & Visual Storyteller
+                                    </p>
+                                </div>
+                            </div>
+                        </Reveal>
+                    </div>
                 </div>
             </div>
         </section>

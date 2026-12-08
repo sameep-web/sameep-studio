@@ -57,3 +57,9 @@ VideoPlayer shows first-frame previews (poster fallback) with click-to-play; Sel
 - P2: Custom domain + CNAME on GitHub Pages
 - P2: Per-page OG images; keyboard navigation on case studies
 - P3: Resume link (deferred to later update)
+
+## Update 6 (2026-12-08): About section — personal introduction with photo
+- **Personal photograph**: Sameep's original photo (IMG_3483) displayed on the right side of About, ~40% width, elegant portrait crop with face and upper body clearly visible. No AI modifications.
+- **Content**: New eyebrow "ABOUT THE CREATOR", heading "Behind the Studio", concise introduction about AI Creative Producer & Visual Storyteller work, Education & Background (B.Tech CSE only), and Creative Toolkit organized by category (AI Video Production: Google Flow/Veo/Kling/Runway; Video Editing: CapCut/DaVinci/Clipchamp; Design: Canva; Audio: ElevenLabs; Development: Python/Claude Code/FFmpeg/Ollama).
+- **Layout**: Two-column on desktop (left: intro/education/toolkit, right: photo), stacked on mobile. Dark cinematic background, orange accents, premium typography preserved. No social links added to About (kept in Contact).
+- Production build passes; photo loads correctly on desktop and mobile; Contact section unchanged; all other sections untouched.
